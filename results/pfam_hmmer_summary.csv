@@ -1,0 +1,107 @@
+id,label,domain,clade,n_genes_hmmer,n_hist_pfam,n_hist_domains_pfam,n_PF00125,n_PF00808,n_PF09123,his_cai_pct_pfam,n_alba_pfam,alba_cai_pct_pfam
+asg_prometheo,P. syntrophicum,Archaea,Asgard,3878,7,7,3,7,0,64.88,1,17.74
+asg_loki,L. ossiferum,Archaea,Asgard,5119,9,9,5,9,0,98.55,1,6.52
+asg_heimdall,Heimdallarchaeia,Archaea,Asgard,4394,10,10,9,10,0,97.06,2,81.63
+asg_hod,Hodarchaeales,Archaea,Asgard,6554,6,6,6,6,0,98.73,2,63.69
+eury_mmarip,M. maripaludis,Archaea,Eury-H+,1734,3,3,3,3,0,98.73,1,38.7
+eury_macet,M. acetivorans,Archaea,Eury-H+,4759,1,1,1,1,0,22.76,0,0.0
+eury_mhung,M. hungatei,Archaea,Eury-H+,3359,5,5,5,5,0,94.76,1,22.42
+eury_msmith,M. smithii,Archaea,Eury-H+,1752,3,3,3,3,0,99.14,1,57.59
+eury_mtherm,M. thermautotroph.,Archaea,Eury-H+,1814,3,3,3,3,0,74.42,1,31.75
+eury_mjann,M. jannaschii,Archaea,Eury-H+,1745,5,5,4,4,2,98.62,1,14.04
+eury_pfur,P. furiosus,Archaea,Eury-H+,2036,3,3,2,2,1,99.95,1,97.2
+eury_tkod,T. kodakarensis,Archaea,Eury-H+,2293,3,3,2,2,1,99.65,1,99.74
+eury_afulg,A. fulgidus,Archaea,Eury-H+,2485,2,2,2,2,0,75.37,2,83.86
+eury_mkand,M. kandleri,Archaea,Eury-Dbl,1781,2,3,1,2,0,78.66,2,90.17
+thaum_nmar,N. maritimus,Archaea,Thaum-TACK,1926,1,1,0,1,0,49.64,3,84.48
+thaum_nvien,N. viennensis,Archaea,Thaum-TACK,2942,1,1,1,1,0,42.69,2,63.6
+halo_hsal,H. salinarum,Archaea,Halo-Min,2109,2,3,1,1,1,81.89,0,0.0
+thpl_tacid,T. acidophilum,Archaea,Thermopl-H-,1543,0,0,0,0,0,0.0,1,32.34
+thpl_tvolc,T. volcanium,Archaea,Thermopl-H-,1597,0,0,0,0,0,0.0,1,54.1
+thpl_ptorr,P. oshimae/torrid.,Archaea,Thermopl-H-,1580,0,0,0,0,0,0.0,1,6.65
+cren_sacid,S. acidocaldarius,Archaea,Cren-H-,2306,0,0,0,0,0,0.0,2,89.81
+cren_ssolf,S. solfataricus,Archaea,Cren-H-,2977,0,0,0,0,0,0.0,2,78.37
+cren_paero,P. aerophilum,Archaea,Cren-H-,2564,0,0,0,0,0,0.0,1,12.71
+cren_pcal,P. calidifontis,Archaea,Cren-H-,2261,0,0,0,0,0,0.0,1,19.86
+cren_aper,A. pernix,Archaea,Cren-H-,1706,0,0,0,0,0,0.0,2,85.05
+cren_ihosp,I. hospitalis,Archaea,Cren-H-,1481,0,0,0,0,0,0.0,2,100.0
+cren_tten,T. tenax,Archaea,Cren-H-,2059,0,0,0,0,0,0.0,1,33.12
+asg_loki2,Lokiarchaeia MAG,Archaea,Asgard,5332,7,7,3,7,0,97.39,1,7.6
+asg_thor,Thorarchaeia MAG,Archaea,Asgard,2929,1,1,1,1,0,0.85,1,98.67
+asg_odin,Odinarchaeia MAG,Archaea,Asgard,1489,1,1,1,1,0,5.71,1,69.98
+asg_nyl,Nylarchaeia/Heim2,Archaea,Asgard,2860,0,0,0,0,0,0.0,2,16.05
+eury_maeol,M. aeolicus,Archaea,Eury-H+,1591,3,3,3,3,1,99.87,1,9.3
+eury_mvann,M. vannielii,Archaea,Eury-H+,1711,3,3,2,3,0,97.25,1,4.56
+eury_mstadt,M. stadtmanae,Archaea,Eury-H+,1557,7,7,5,7,0,98.46,1,38.92
+eury_mmazei,M. mazei,Archaea,Eury-H+,3390,1,1,1,1,0,4.99,0,0.0
+eury_mbark,M. barkeri,Archaea,Eury-H+,3897,1,1,1,1,0,87.71,0,0.0
+eury_mboon,M. boonei,Archaea,Eury-H+,2497,1,1,1,1,0,61.27,1,84.42
+eury_mlabr,M. labreanum,Archaea,Eury-H+,1805,1,1,1,1,0,93.85,1,16.79
+eury_mmaris,M. marisnigri,Archaea,Eury-H+,2463,2,2,2,2,0,7.55,1,15.79
+eury_mthsaet,M. thermophila,Archaea,Eury-H+,1770,1,1,1,1,0,28.59,1,34.69
+eury_phori,P. horikoshii,Archaea,Eury-H+,1857,2,2,2,2,0,99.95,1,88.21
+eury_pabys,P. abyssi,Archaea,Eury-H+,1905,2,2,2,2,0,99.9,1,99.42
+eury_tgamm,T. gammatolerans,Archaea,Eury-H+,2168,3,3,2,2,1,99.49,1,99.72
+eury_aprof,A. profundus,Archaea,Eury-H+,1833,3,3,2,2,1,89.58,2,69.18
+eury_fplac,F. placidus,Archaea,Eury-H+,2554,2,2,2,2,0,97.57,2,88.37
+halo_hwal,H. walsbyi,Archaea,Halo-Min,3256,2,3,1,1,1,42.08,0,0.0
+halo_nphar,N. pharaonis,Archaea,Halo-Min,2677,1,2,1,1,0,18.79,0,0.0
+thpl_cdiv,C. divulgatum,Archaea,Thermopl-H-,1932,0,0,0,0,0,0.0,1,94.31
+thaum_npir,N. piranensis,Archaea,Thaum-TACK,2109,1,1,0,1,0,64.96,4,73.4
+thaum_nadr,N. adriaticus,Archaea,Thaum-TACK,2167,1,1,0,1,0,13.52,4,68.34
+thaum_ngarg,N. gargensis,Archaea,Thaum-TACK,3561,1,1,1,1,0,61.86,2,84.72
+thaum_nurei,N. ureiphilus,Archaea,Thaum-TACK,2584,1,1,0,1,0,80.8,4,79.8
+cren_pisl,P. islandicum,Archaea,Cren-H-,2113,0,0,0,0,0,0.0,1,90.01
+cren_smar,S. marinus,Archaea,Cren-H-,1645,0,0,0,0,0,0.0,2,66.69
+cren_hbut,H. butylicus,Archaea,Cren-H-,1759,0,0,0,0,0,0.0,2,98.58
+cren_msed,M. sedula,Archaea,Cren-H-,2442,0,0,0,0,0,0.0,2,89.76
+cren_ahos,A. hospitalis,Archaea,Cren-H-,2437,0,0,0,0,0,0.0,2,92.41
+cren_cmaq,C. maquilingensis,Archaea,Cren-H-,2037,1,1,1,1,0,6.87,1,6.58
+cren_damy,D. amylolyticus,Archaea,Cren-H-,1493,0,0,0,0,0,0.0,2,60.82
+gv_marseille,Marseillevirus,Virus,GV-H+,428,3,3,3,3,0,82.01,0,0.0
+gv_melbourne,Melbournevirus,Virus,GV-H+,403,3,3,3,3,0,85.61,0,0.0
+gv_lausanne,Lausannevirus,Virus,GV-H+,444,3,3,3,2,0,41.89,0,0.0
+gv_medusa,Medusavirus,Virus,GV-H+,457,3,3,3,2,0,99.78,0,0.0
+gv_mimivirus,Mimivirus,Virus,GV-H-,975,0,0,0,0,0,0.0,0,0.0
+gv_megavirus,Megavirus chil.,Virus,GV-H-,1115,0,0,0,0,0,0.0,0,0.0
+gv_pitho,Pithovirus sib.,Virus,GV-H-,466,0,0,0,0,0,0.0,0,0.0
+gv_pbcv1,PBCV-1,Virus,GV-H-,801,0,0,0,0,0,0.0,0,0.0
+gv_pando_sal,Pandoravirus sal.,Virus,GV-H-,1383,1,1,1,1,0,97.61,0,0.0
+gv_pando_dul,Pandoravirus dul.,Virus,GV-H-,1006,1,1,1,1,0,99.11,0,0.0
+gv_tunis,Tunisvirus,Virus,GV-H+,483,3,3,2,3,0,74.53,0,0.0
+gv_noumea,Noumeavirus,Virus,GV-H+,451,3,3,3,3,0,42.79,0,0.0
+gv_clandest,Clandestinovirus,Virus,GV-H+,597,2,2,1,1,0,94.47,0,0.0
+gv_moumou,Moumouvirus,Virus,GV-H-,1017,0,0,0,0,0,0.0,0,0.0
+gv_tupan,Tupanvirus,Virus,GV-H-,1276,0,0,0,0,0,0.0,0,0.0
+gv_pando_neo,Pandoravirus neo.,Virus,GV-H-,1028,1,1,1,1,0,98.83,0,0.0
+bdello_hd100,B. bacteriovorus HD100,Bacteria,Bdellovibrionota,3552,1,1,0,1,0,96.68,0,0.0
+bdello_nc01,B. bacteriovorus NC01,Bacteria,Bdellovibrionota,3568,1,1,0,1,0,96.95,0,0.0
+bdello_bexov,B. exovorus JSS,Bacteria,Bdellovibrionota,2597,0,0,0,0,0,0.0,0,0.0
+bdello_hmar,H. marinus SJ,Bacteria,Bdellovibrionota,3274,0,0,0,0,0,0.0,0,0.0
+bdello_halosp,Halobacteriovorax sp.,Bacteria,Bdellovibrionota,3653,0,0,0,0,0,0.0,0,0.0
+bdello_bstolpii,B. stolpii DSM 12778,Bacteria,Bdellovibrionota,3763,0,0,0,0,0,0.0,0,0.0
+bdello_pstarrii,P. starrii A3.12,Bacteria,Bdellovibrionota,4112,0,0,0,0,0,0.0,0,0.0
+lepto_interr,L. interrogans,Bacteria,Leptospiraceae,3384,0,0,0,0,0,0.0,0,0.0
+lepto_biflexa,L. biflexa,Bacteria,Leptospiraceae,3352,0,0,0,0,0,0.0,0,0.0
+lepto_borg,L. borgpetersenii,Bacteria,Leptospiraceae,2820,0,0,0,0,0,0.0,0,0.0
+elusi_emin,E. minutum,Bacteria,Elusimicrobia,1529,0,0,0,0,0,0.0,0,0.0
+elusi_epro,E. proavitum,Bacteria,Elusimicrobia,1345,0,0,0,0,0,0.0,0,0.0
+pred_micavibrio,M. aeruginosavorus,Bacteria,Predator-H-,2317,0,0,0,0,0,0.0,0,0.0
+cyano_nostoc7120,Nostoc PCC 7120,Bacteria,Cyanobacteria,5245,0,0,0,0,0,0.0,0,0.0
+cyano_synech6803,Synechocystis 6803,Bacteria,Cyanobacteria,3275,0,0,0,0,0,0.0,0,0.0
+cyano_synech7942,Synechococcus 7942,Bacteria,Cyanobacteria,2658,0,0,0,0,0,0.0,0,0.0
+plancto_plimno,P. limnophila,Bacteria,Planctomycetota,3998,0,0,0,0,0,0.0,0,0.0
+plancto_rbaltica,R. baltica SH 1,Bacteria,Planctomycetota,5179,0,0,0,0,0,0.0,0,0.0
+spiro_sthermo,S. thermophila,Bacteria,Spirochaete-H-,2523,0,0,0,0,0,0.0,0,0.0
+ctrl_mxanthus,M. xanthus,Bacteria,Myxo/Delta-H-,7275,0,0,0,0,0,0.0,0,0.0
+ctrl_gsulf,G. sulfurreducens,Bacteria,Myxo/Delta-H-,3409,0,0,0,0,0,0.0,0,0.0
+ctrl_dvulg,D. vulgaris,Bacteria,Myxo/Delta-H-,3070,0,0,0,0,0,0.0,0,0.0
+ctrl_scell,S. cellulosum,Bacteria,Myxo/Delta-H-,9640,0,0,0,0,0,0.0,0,0.0
+ctrl_anmyx,A. dehalogenans,Bacteria,Myxo/Delta-H-,4466,0,0,0,0,0,0.0,0,0.0
+ctrl_pelo,P. carbinolicus,Bacteria,Myxo/Delta-H-,3297,0,0,0,0,0,0.0,0,0.0
+ctrl_synth,S. aciditrophicus,Bacteria,Myxo/Delta-H-,3168,0,0,0,0,0,0.0,0,0.0
+ctrl_bburg,B. burgdorferi,Bacteria,Spirochaete-H-,763,0,0,0,0,0,0.0,0,0.0
+ctrl_tpall,T. pallidum,Bacteria,Spirochaete-H-,954,0,0,0,0,0,0.0,0,0.0
+ctrl_tdent,T. denticola,Bacteria,Spirochaete-H-,2546,0,0,0,0,0,0.0,0,0.0
+ctrl_bhyo,B. hyodysenteriae,Bacteria,Spirochaete-H-,2565,0,0,0,0,0,0.0,0,0.0
+ctrl_aaeol,A. aeolicus,Bacteria,Hyper-H-,1698,2,2,0,0,2,84.1,0,0.0

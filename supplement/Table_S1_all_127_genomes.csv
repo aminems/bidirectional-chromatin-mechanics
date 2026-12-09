@@ -1,0 +1,128 @@
+panel,id,label,domain,clade,accession,temp,size_mb,gc_pct,P_ws,ws_10,ws_11,ry_pct,dWS10_mono,pos3_ws10,ry_ret_pct,n_hist_pfam,n_hist_domains_pfam,his_cai_pct_pfam,atg_jump,t_cai_ctrl,gtdb_r226_leaf
+Main_97,asg_prometheo,P. syntrophicum,Archaea,Asgard,CP042905.2,Meso,4.324,31.06,10.14,36.96,3.98,26.47,18.94,17.23,85.8,7.0,7.0,64.9,0.128,-3.58,RS_GCF_008000775.2
+Main_97,asg_loki,L. ossiferum,Archaea,Asgard,CP104013.1,Meso,6.035,33.59,10.14,41.09,3.98,18.37,22.62,20.86,95.1,9.0,9.0,98.5,0.205,-3.01,GB_GCA_025839675.1
+Main_97,asg_heimdall,Heimdallarchaeia,Archaea,Asgard,CP070695.1,Meso,4.943,35.87,9.99,52.21,7.34,14.73,32.42,30.64,97.1,10.0,10.0,97.1,0.02,-2.03,GB_GCA_021513715.1
+Main_97,asg_hod,Hodarchaeales,Archaea,Asgard,AP029002.1,Meso,7.914,47.08,9.99,39.2,5.94,38.3,26.34,21.65,60.5,6.0,6.0,98.7,0.078,-2.51,GB_GCA_011364965.1
+Main_97,eury_mmarip,M. maripaludis,Archaea,Eury-H+,NC_005791.1,Meso,1.661,33.09,9.99,61.03,10.34,23.98,35.34,38.36,91.4,3.0,3.0,98.7,0.085,-6.43,RS_GCF_002945325.1
+Main_97,eury_macet,M. acetivorans,Archaea,Eury-H+,NC_003552.1,Meso,5.751,42.69,10.45,17.05,9.94,10.03,8.41,8.45,122.0,1.0,1.0,22.8,0.048,-0.47,RS_GCF_000007345.1
+Main_97,eury_mhung,M. hungatei,Archaea,Eury-H+,NC_007796.1,Meso,3.545,45.14,10.04,26.75,7.73,16.17,14.21,12.57,107.6,5.0,5.0,94.8,0.188,-3.31,RS_GCF_000013445.1
+Main_97,eury_msmith,M. smithii,Archaea,Eury-H+,NZ_CP117965.1,Meso,1.853,31.04,10.04,17.07,-2.85,23.12,7.23,5.15,93.6,3.0,3.0,99.1,0.011,-1.67,GB_GCA_900314635.1
+Main_97,eury_mtherm,M. thermautotroph.,Archaea,Eury-H+,NC_000916.1,Therm,1.751,49.63,10.09,17.39,2.34,61.95,10.42,12.37,53.9,3.0,3.0,74.4,0.11,-1.47,RS_GCF_000008645.1
+Main_97,eury_mjann,M. jannaschii,Archaea,Eury-H+,NC_000909.1,Hyper,1.74,31.32,9.99,23.26,2.49,27.51,15.19,11.93,99.9,5.0,5.0,98.6,0.094,0.76,RS_GCF_000091665.1
+Main_97,eury_pfur,P. furiosus,Archaea,Eury-H+,NC_003413.1,Hyper,1.908,40.79,10.5,15.59,9.88,27.77,9.14,7.65,93.5,3.0,3.0,100.0,0.205,-1.68,RS_GCF_000007305.1
+Main_97,eury_tkod,T. kodakarensis,Archaea,Eury-H+,NC_006624.1,Hyper,2.089,52.0,10.34,17.58,6.95,26.8,9.57,4.77,98.6,3.0,3.0,99.7,0.245,-0.84,RS_GCF_000009965.1
+Main_97,eury_afulg,A. fulgidus,Archaea,Eury-H+,NC_000917.1,Hyper,2.178,48.59,9.94,27.54,6.53,39.19,17.95,15.88,69.2,2.0,2.0,75.4,0.211,-1.44,RS_GCF_000008665.1
+Main_97,eury_mkand,M. kandleri,Archaea,Eury-Dbl,NC_003551.1,Hyper,1.695,61.16,11.07,22.46,24.8,40.56,12.01,6.9,80.4,2.0,3.0,78.7,0.114,-0.77,RS_GCF_000007185.1
+Main_97,thaum_nmar,N. maritimus,Archaea,Thaum-TACK,NC_010085.1,Meso,1.645,34.13,10.24,-1.64,-3.03,18.53,-1.97,0.72,101.8,1.0,1.0,49.6,-0.084,1.37,RS_GCF_000018465.1
+Main_97,thaum_nvien,N. viennensis,Archaea,Thaum-TACK,NZ_CP007536.1,Meso,2.528,52.72,10.4,0.48,-0.04,13.52,-1.32,-2.46,105.1,1.0,1.0,42.7,-0.048,0.85,RS_GCF_000698785.1
+Main_97,halo_hsal,H. salinarum,Archaea,Halo-Min,NC_010364.1,Meso,2.001,68.02,11.25,7.67,21.11,27.34,2.98,3.01,66.2,2.0,3.0,81.9,0.138,-1.69,RS_GCF_008124605.1
+Main_97,thpl_tacid,T. acidophilum,Archaea,Thermopl-H-,NC_002578.1,Therm,1.565,45.99,10.04,8.26,5.77,15.87,4.58,3.97,92.0,0.0,0.0,0.0,0.086,-2.72,RS_GCF_000195915.1
+Main_97,thpl_tvolc,T. volcanium,Archaea,Thermopl-H-,NC_002689.2,Therm,1.585,39.92,10.67,5.47,2.95,17.54,2.97,3.26,104.5,0.0,0.0,0.0,0.074,0.17,RS_GCF_000011185.1
+Main_97,thpl_ptorr,P. oshimae/torrid.,Archaea,Thermopl-H-,NC_005877.1,Therm,1.546,35.98,9.89,4.91,4.74,17.87,2.16,10.13,97.5,0.0,0.0,0.0,0.156,-0.63,RS_GCF_900176435.1
+Main_97,cren_sacid,S. acidocaldarius,Archaea,Cren-H-,NC_007181.1,Hyper,2.226,36.71,11.01,2.08,8.79,26.47,1.19,-2.38,82.0,0.0,0.0,0.0,-0.005,0.11,RS_GCF_000012285.1
+Main_97,cren_ssolf,S. solfataricus,Archaea,Cren-H-,NC_002754.1,Hyper,2.992,35.79,10.56,3.69,9.0,34.59,0.3,-2.01,87.0,0.0,0.0,0.0,0.004,-1.91,RS_GCF_900079115.1
+Main_97,cren_paero,P. aerophilum,Archaea,Cren-H-,NC_003364.1,Hyper,2.222,51.36,11.98,-4.31,2.3,25.48,-3.52,-5.04,89.0,0.0,0.0,0.0,0.036,-0.3,RS_GCF_000007225.1
+Main_97,cren_pcal,P. calidifontis,Archaea,Cren-H-,NC_009073.1,Hyper,2.009,57.16,9.57,-0.35,1.44,27.51,-0.58,-3.01,88.8,0.0,0.0,0.0,0.008,0.27,RS_GCF_000015805.1
+Main_97,cren_aper,A. pernix,Archaea,Cren-H-,NC_000854.2,Hyper,1.67,56.33,10.19,5.51,5.24,29.11,2.35,4.65,78.9,0.0,0.0,0.0,0.086,-0.27,RS_GCF_000011125.1
+Main_97,cren_ihosp,I. hospitalis,Archaea,Cren-H-,NC_009776.1,Hyper,1.298,56.52,9.8,-1.57,-2.79,33.75,-0.97,1.7,85.5,0.0,0.0,0.0,-0.051,0.48,RS_GCF_000017945.1
+Main_97,cren_tten,T. tenax,Archaea,Cren-H-,NC_016070.1,Hyper,1.842,55.13,11.57,1.06,6.98,29.64,0.22,0.34,75.0,0.0,0.0,0.0,-0.051,0.58,RS_GCF_000253055.1
+Main_97,asg_loki2,Lokiarchaeia MAG,Archaea,Asgard,CP163304.1,Meso,6.275,33.73,10.14,41.58,4.14,17.55,22.63,20.87,94.3,7.0,7.0,97.4,0.184,-3.83,GB_GCA_025839675.1
+Main_97,asg_thor,Thorarchaeia MAG,Archaea,Asgard,CP070761.1,Meso,3.157,48.06,11.98,-1.03,1.92,18.84,-1.93,-0.63,97.3,1.0,1.0,0.8,0.006,-1.25,GB_GCA_018238375.1
+Main_97,asg_odin,Odinarchaeia MAG,Archaea,Asgard,CP091871.1,Therm,1.418,37.99,10.61,2.83,0.99,27.34,0.98,1.18,89.8,1.0,1.0,5.7,-0.012,0.35,GB_GCA_001940665.2
+Main_97,asg_nyl,Nylarchaeia/Heim2,Archaea,Asgard,CP084167.1,Meso,3.327,30.82,9.94,19.27,11.54,11.21,12.13,5.18,139.1,0.0,0.0,0.0,0.104,-3.02,GB_GCA_018238545.1
+Main_97,eury_maeol,M. aeolicus,Archaea,Eury-H+,NZ_CP104873.1,Meso,1.678,29.92,9.85,14.86,7.09,21.86,8.31,7.13,99.2,3.0,3.0,99.9,0.103,-0.17,RS_GCF_002945325.1
+Main_97,eury_mvann,M. vannielii,Archaea,Eury-H+,NC_009634.1,Meso,1.72,31.32,9.99,55.11,11.41,24.33,33.18,36.38,80.0,3.0,3.0,97.2,0.199,-2.75,RS_GCF_000017165.1
+Main_97,eury_mstadt,M. stadtmanae,Archaea,Eury-H+,NC_007681.1,Meso,1.767,27.65,10.14,26.58,10.78,14.08,14.17,12.07,94.5,7.0,7.0,98.5,0.233,-2.57,RS_GCF_000012545.1
+Main_97,eury_mmazei,M. mazei,Archaea,Eury-H+,NC_003901.1,Meso,4.096,41.49,10.09,15.62,8.17,11.78,7.64,7.12,110.2,1.0,1.0,5.0,0.025,-0.84,RS_GCF_000970205.1
+Main_97,eury_mbark,M. barkeri,Archaea,Eury-H+,NZ_CP009526.1,Meso,4.875,39.29,10.19,15.49,10.26,7.62,7.2,4.94,,1.0,1.0,87.7,-0.006,-1.22,RS_GCF_000970025.1
+Main_97,eury_mboon,M. boonei,Archaea,Eury-H+,NC_009712.1,Meso,2.543,54.52,10.78,10.24,7.04,13.82,2.24,1.07,97.8,1.0,1.0,61.3,0.066,-0.46,RS_GCF_000017625.1
+Main_97,eury_mlabr,M. labreanum,Archaea,Eury-H+,NC_008942.1,Meso,1.805,50.02,10.61,12.99,0.98,14.32,7.64,8.62,87.3,1.0,1.0,93.8,0.096,0.24,RS_GCF_000015765.1
+Main_97,eury_mmaris,M. marisnigri,Archaea,Eury-H+,NC_009051.1,Meso,2.478,62.07,10.09,20.64,2.66,11.18,9.34,8.0,111.5,2.0,2.0,7.5,0.13,0.33,RS_GCF_000015825.1
+Main_97,eury_mthsaet,M. thermophila,Archaea,Eury-H+,NC_008553.1,Therm,1.879,53.55,10.09,2.8,-0.08,13.94,1.27,1.11,91.2,1.0,1.0,28.6,0.026,-1.5,RS_GCF_000204415.1
+Main_97,eury_phori,P. horikoshii,Archaea,Eury-H+,NC_000961.1,Hyper,1.739,41.87,10.56,9.85,11.92,26.13,4.75,5.33,102.4,2.0,2.0,100.0,0.065,-2.21,RS_GCF_000011105.1
+Main_97,eury_pabys,P. abyssi,Archaea,Eury-H+,NC_000868.1,Hyper,1.765,44.72,10.5,8.46,7.93,25.65,4.71,4.81,102.0,2.0,2.0,99.9,0.122,-2.35,RS_GCF_000195935.2
+Main_97,eury_tgamm,T. gammatolerans,Archaea,Eury-H+,NC_012804.1,Hyper,2.045,53.57,9.8,15.14,7.14,24.05,9.53,3.22,102.1,3.0,3.0,99.5,0.176,-2.52,RS_GCF_000022365.1
+Main_97,eury_aprof,A. profundus,Archaea,Eury-H+,NC_013741.1,Hyper,1.561,42.01,9.94,24.57,6.8,42.66,17.79,9.93,84.1,3.0,3.0,89.6,0.209,-1.15,RS_GCF_000008665.1
+Main_97,eury_fplac,F. placidus,Archaea,Eury-H+,NC_013849.1,Hyper,2.196,44.15,9.85,13.15,5.44,34.29,7.41,4.75,90.7,2.0,2.0,97.6,0.154,-1.75,RS_GCF_000025505.1
+Main_97,halo_hwal,H. walsbyi,Archaea,Halo-Min,NZ_KE356561.1,Meso,3.595,47.74,10.84,15.01,17.47,15.87,8.37,6.05,93.8,2.0,3.0,42.1,0.07,0.9,RS_GCF_000237865.1
+Main_97,halo_nphar,N. pharaonis,Archaea,Halo-Min,NC_007426.1,Meso,2.595,63.44,10.78,12.05,19.29,23.91,7.45,5.41,88.6,1.0,2.0,18.8,0.168,-0.12,RS_GCF_000026045.1
+Main_97,thpl_cdiv,C. divulgatum,Archaea,Thermopl-H-,NZ_LT671858.1,Therm,1.939,37.29,11.38,6.05,9.55,14.82,2.36,3.09,108.9,0.0,0.0,0.0,0.135,-1.83,RS_GCF_900083515.1
+Main_97,thaum_npir,N. piranensis,Archaea,Thaum-TACK,NZ_CP010868.1,Meso,1.713,33.81,11.31,-6.23,-4.59,18.97,-4.85,-0.76,99.5,1.0,1.0,65.0,-0.058,1.25,RS_GCF_000875775.1
+Main_97,thaum_nadr,N. adriaticus,Archaea,Thaum-TACK,NZ_CP011070.1,Meso,1.803,33.4,10.09,-6.78,-6.0,18.38,-5.35,-3.28,101.9,1.0,1.0,13.5,-0.067,1.43,RS_GCF_000956175.1
+Main_97,thaum_ngarg,N. gargensis,Archaea,Thaum-TACK,NC_018719.1,Therm,2.834,48.35,11.51,-3.02,-0.06,14.36,-2.21,-2.5,96.1,1.0,1.0,61.9,-0.013,-0.4,RS_GCF_000303155.1
+Main_97,thaum_nurei,N. ureiphilus,Archaea,Thaum-TACK,NZ_CP026995.1,Meso,2.171,33.44,11.57,-6.77,-4.14,18.32,-5.21,-0.48,101.8,1.0,1.0,80.8,-0.077,0.32,RS_GCF_013407185.1
+Main_97,cren_pisl,P. islandicum,Archaea,Cren-H-,NC_008701.1,Hyper,1.826,49.6,11.64,-3.2,0.43,28.29,-3.78,-5.03,88.3,0.0,0.0,0.0,0.022,-0.31,RS_GCF_000015205.1
+Main_97,cren_smar,S. marinus,Archaea,Cren-H-,NC_009033.1,Hyper,1.57,35.73,10.84,7.19,7.88,20.24,3.9,0.8,109.5,0.0,0.0,0.0,0.111,0.02,RS_GCF_000015945.1
+Main_97,cren_hbut,H. butylicus,Archaea,Cren-H-,NC_008818.1,Hyper,1.667,53.73,11.57,6.86,13.14,32.76,3.39,3.25,79.7,0.0,0.0,0.0,-0.056,-0.3,RS_GCF_000015145.1
+Main_97,cren_msed,M. sedula,Archaea,Cren-H-,NZ_AP019770.1,Hyper,2.284,46.21,11.38,4.26,10.46,19.92,2.06,-0.37,93.7,0.0,0.0,0.0,0.005,-0.65,RS_GCF_000016605.1
+Main_97,cren_ahos,A. hospitalis,Archaea,Cren-H-,NC_015518.1,Hyper,2.138,34.15,11.77,4.73,8.28,24.36,2.56,3.23,91.8,0.0,0.0,0.0,0.033,1.3,GB_GCA_003086435.1
+Main_97,cren_cmaq,C. maquilingensis,Archaea,Cren-H-,NC_009954.1,Hyper,2.078,43.1,9.57,2.63,-0.07,28.96,2.75,-0.68,71.4,1.0,1.0,6.9,0.109,-0.87,RS_GCF_000018305.1
+Main_97,cren_damy,D. amylolyticus,Archaea,Cren-H-,NC_018001.1,Hyper,1.384,44.83,11.64,2.08,2.54,29.02,1.25,1.17,85.6,0.0,0.0,0.0,0.091,0.81,RS_GCF_000513855.1
+Main_97,gv_marseille,Marseillevirus,Virus,GV-H+,NC_013756.1,Virus,0.368,44.75,11.25,9.04,15.07,37.62,5.75,6.93,83.4,3.0,3.0,82.0,,,
+Main_97,gv_melbourne,Melbournevirus,Virus,GV-H+,NC_025412.1,Virus,0.369,44.74,11.19,9.29,15.86,44.97,8.5,6.64,89.0,3.0,3.0,85.6,,,
+Main_97,gv_lausanne,Lausannevirus,Virus,GV-H+,NC_015326.1,Virus,0.347,42.9,11.13,-3.46,9.68,44.87,-1.58,0.8,71.8,3.0,3.0,41.9,,,
+Main_97,gv_medusa,Medusavirus,Virus,GV-H+,AP018495.1,Virus,0.381,61.64,10.04,0.74,-4.67,29.64,1.36,-1.57,70.2,3.0,3.0,99.8,,,
+Main_97,gv_mimivirus,Mimivirus,Virus,GV-H-,NC_014649.1,Virus,1.182,27.76,11.44,-0.49,5.52,19.92,-0.68,-2.73,84.9,0.0,0.0,0.0,,,
+Main_97,gv_megavirus,Megavirus chil.,Virus,GV-H-,NC_016072.1,Virus,1.259,25.11,10.84,-1.99,0.54,12.76,-1.33,-1.6,91.5,0.0,0.0,0.0,,,
+Main_97,gv_pitho,Pithovirus sib.,Virus,GV-H-,NC_023423.1,Virus,0.61,36.67,11.01,-1.75,13.97,57.53,1.75,0.13,101.9,0.0,0.0,0.0,,,
+Main_97,gv_pbcv1,PBCV-1,Virus,GV-H-,NC_000852.5,Virus,0.331,39.92,11.25,1.58,9.86,33.69,-0.4,-6.06,86.4,0.0,0.0,0.0,,,
+Main_97,gv_pando_sal,Pandoravirus sal.,Virus,GV-H-,NC_022098.1,Virus,2.474,61.72,9.44,-5.21,-4.38,11.11,-2.0,-2.62,108.2,1.0,1.0,97.6,,,
+Main_97,gv_pando_dul,Pandoravirus dul.,Virus,GV-H-,NC_021858.1,Virus,1.909,63.67,11.51,-6.38,-2.23,2.16,-2.43,-0.8,,1.0,1.0,99.1,,,
+Main_97,gv_tunis,Tunisvirus,Virus,GV-H+,KF483846.1,Virus,0.38,42.95,11.38,-1.99,15.03,52.28,-1.85,-1.98,82.0,3.0,3.0,74.5,,,
+Main_97,gv_noumea,Noumeavirus,Virus,GV-H+,KX066233.1,Virus,0.376,42.89,11.19,1.46,9.83,44.37,0.48,6.38,92.5,3.0,3.0,42.8,,,
+Main_97,gv_clandest,Clandestinovirus,Virus,GV-H+,MZ420154.1,Virus,0.562,43.44,10.78,-2.98,5.66,20.3,-2.18,-3.61,72.5,2.0,2.0,94.5,,,
+Main_97,gv_moumou,Moumouvirus,Virus,GV-H-,LC813553.1,Virus,1.122,24.6,10.78,-8.9,-5.12,14.55,-4.49,-1.16,100.1,0.0,0.0,0.0,,,
+Main_97,gv_tupan,Tupanvirus,Virus,GV-H-,NC_075038.1,Virus,1.44,29.26,10.95,-6.7,-4.02,14.74,-5.53,-4.24,103.5,0.0,0.0,0.0,,,
+Main_97,gv_pando_neo,Pandoravirus neo.,Virus,GV-H-,MG011690.1,Virus,2.003,60.6,9.44,-8.93,-7.9,10.57,-3.13,-6.95,90.4,1.0,1.0,98.8,,,
+Main_97,bact_ecoli,E. coli K-12,Bacteria,Bact-H-,NC_000913.3,Meso,4.642,50.79,11.19,3.47,18.09,4.01,0.2,-0.64,,,,,-0.019,-0.64,
+Main_97,bact_salm,S. enterica LT2,Bacteria,Bact-H-,NC_003197.2,Meso,4.951,52.24,11.13,5.72,15.17,2.68,1.59,1.54,,,,,,,
+Main_97,bact_synech,Synechocystis,Bacteria,Bact-H-,NC_000911.1,Meso,3.947,47.37,11.31,6.48,33.49,10.31,2.77,4.19,,0.0,0.0,0.0,-0.0521,4.27,
+Main_97,bact_spyo,S. pyogenes,Bacteria,Bact-H-,NC_002737.2,Meso,1.852,38.51,11.13,7.36,24.27,17.56,,,,,,,,,
+Main_97,bact_saur,S. aureus,Bacteria,Bact-H-,NC_007795.1,Meso,2.821,32.83,11.44,-5.19,6.17,12.98,,,,,,,,,
+Main_97,bact_bsub,B. subtilis,Bacteria,Bact-H-,NC_000964.3,Meso,4.216,43.52,10.67,1.95,-4.05,11.56,,,,,,,,,
+Main_97,bact_mtb,M. tuberculosis,Bacteria,Bact-H-,NC_000962.3,Meso,4.412,65.59,10.89,3.35,5.62,10.13,0.61,-0.09,86.2,,,,,,
+Main_97,bact_ttherm,T. thermophilus,Bacteria,Bact-H-,NC_006461.1,Hyper,1.85,69.51,10.5,11.2,13.95,10.81,,,,,,,,,
+Main_97,euk_celeg,C. elegans chrI,Eukarya,Euk-Nuc,NC_003279.8,Meso,15.072,35.77,10.14,51.28,26.51,23.71,,,,,,,,,
+Main_97,euk_drerio,D. rerio chr1,Eukarya,Euk-Nuc,NC_007112.7,Meso,25.0,36.06,10.29,16.47,8.18,14.81,,,,,,,,,
+Main_97,euk_scerev,S. cerevisiae,Eukarya,Euk-Nuc,NC_001133.9,Meso,12.157,38.12,10.24,9.96,5.02,10.71,,,,,,,-0.0,-4.03,
+Main_97,euk_athal,A. thaliana chr1,Eukarya,Euk-Nuc,NC_003070.9,Meso,25.0,35.87,10.4,4.65,4.1,4.28,,,,,,,,,
+Main_97,euk_hsap21,H. sapiens chr21,Eukarya,Euk-Nuc,NC_000021.9,Meso,25.0,37.75,9.48,-0.72,-1.1,8.48,,,,,,,,,
+Main_97,euk_mmus19,M. musculus chr19,Eukarya,Euk-Nuc,NC_000085.7,Meso,25.0,42.69,9.48,-0.06,-1.82,5.51,,,,,,,,,
+Main_97,alv_cparv,C. parvum,Alveolata,Apic-Nuc,NC_006987.1,Meso,9.102,30.31,10.34,23.73,7.52,12.51,,,,,,,,,
+Main_97,alv_ttherm,T. thermophila,Alveolata,Cil-Nuc,NW_002476559.1,Meso,10.906,22.62,10.45,9.78,3.04,11.73,,,,,,,,,
+Main_97,alv_ptetr,P. tetraurelia,Alveolata,Cil-Nuc,CR548612.1,Meso,7.621,27.36,11.98,-2.53,-3.9,13.84,,,,,,,,,
+Main_97,alv_pfalc,P. falciparum,Alveolata,Apic-Nuc,NC_004325.2,Meso,23.293,18.98,11.98,-21.1,-15.85,8.62,-14.76,-6.73,,,,,-0.164,3.54,
+Main_97,alv_tgond,T. gondii,Alveolata,Apic-Nuc,NC_031478.1,Meso,14.581,52.44,11.31,-7.33,13.89,17.13,,,,,,,,,
+Main_97,alv_bmin,B. minutum (Dino),Alveolata,Dino-DVNP,OZ285595.1,Meso,13.893,43.58,10.61,9.1,14.21,7.72,,,,,,,,,
+Main_97,alv_pglac,P. glacialis (Dino),Alveolata,Dino-DVNP,CAJNNV010029282.1,Meso,10.875,45.75,10.78,1.15,-0.6,3.1,,,,,,,,,
+Main_97,alv_smic,S. microadr. (Dino),Alveolata,Dino-DVNP,OZ372832.1,Meso,14.793,51.16,10.61,-12.33,-9.34,-1.83,,,,,,,,,
+Bact_Bidirectional_24,B. bacteriovorus HD100,B. bacteriovorus HD100,Bacteria,Bdellovibrionota,,Meso,,50.65,,-5.64,-2.68,,-4.97,-4.61,,1.0,1.0,96.7,-0.08,1.71,
+Bact_Bidirectional_24,B. exovorus JSS,B. exovorus JSS,Bacteria,Bdellovibrionota,,Meso,,41.92,,-14.06,-3.56,,-11.59,-6.27,,0.0,0.0,0.0,-0.14,1.22,
+Bact_Bidirectional_24,Bdellovibrio sp.,Bdellovibrio sp.,Bacteria,Bdellovibrionota,,Meso,,50.69,,-5.84,-2.68,,-5.05,-4.42,,,,,-0.095,1.72,
+Bact_Bidirectional_24,H. marinus SJ,H. marinus SJ,Bacteria,Bdellovibrionota,,Meso,,36.75,,-18.97,-2.73,,-15.59,-6.25,,0.0,0.0,0.0,-0.127,1.03,
+Bact_Bidirectional_24,Halobacteriovorax sp.,Halobacteriovorax sp.,Bacteria,Bdellovibrionota,,Meso,,42.42,,-12.1,-2.57,,-10.12,-7.65,,0.0,0.0,0.0,-0.189,-0.23,
+Bact_Bidirectional_24,B. stolpii DSM 12778,B. stolpii DSM 12778,Bacteria,Bdellovibrionota,,Meso,,40.88,,-19.4,-4.48,,-14.89,-10.09,,0.0,0.0,0.0,-0.133,3.59,
+Bact_Bidirectional_24,P. starrii A3.12,P. starrii A3.12,Bacteria,Bdellovibrionota,,Meso,,42.69,,-15.1,-5.18,,-12.09,-4.45,,0.0,0.0,0.0,-0.082,2.42,
+Bact_Bidirectional_24,E. minutum Pei191,E. minutum Pei191,Bacteria,Elusimicrobia,,Meso,,39.95,,-4.83,-6.56,,-1.37,-3.08,,,,,-0.051,0.77,
+Bact_Bidirectional_24,E. proavitum Rsa215,E. proavitum Rsa215,Bacteria,Elusimicrobia,,Meso,,39.3,,-12.55,-9.53,,-9.48,-10.22,,,,,0.027,1.63,
+Bact_Bidirectional_24,L. interrogans,L. interrogans,Bacteria,Leptospiraceae,,Meso,,35.02,,-8.09,-2.76,,-7.12,-5.89,,0.0,0.0,0.0,0.028,1.09,
+Bact_Bidirectional_24,L. biflexa,L. biflexa,Bacteria,Leptospiraceae,,Meso,,38.89,,-5.96,-3.51,,-5.53,-2.09,,0.0,0.0,0.0,-0.042,-1.66,
+Bact_Bidirectional_24,L. borgpetersenii,L. borgpetersenii,Bacteria,Leptospiraceae,,Meso,,40.23,,0.25,2.52,,-1.19,1.28,,0.0,0.0,0.0,0.085,1.58,
+Bact_Bidirectional_24,M. xanthus DK1622,M. xanthus DK1622,Bacteria,Myxo/Delta-H-,,Meso,,68.89,,-0.71,2.35,,-1.29,-1.9,,,,,-0.027,2.89,
+Bact_Bidirectional_24,G. sulfurreducens,G. sulfurreducens,Bacteria,Myxo/Delta-H-,,Meso,,60.94,,17.23,0.12,,8.6,8.55,,0.0,0.0,0.0,0.009,-1.19,
+Bact_Bidirectional_24,D. vulgaris,D. vulgaris,Bacteria,Myxo/Delta-H-,,Meso,,63.14,,14.68,-2.28,,6.31,2.67,,0.0,0.0,0.0,0.031,-1.85,
+Bact_Bidirectional_24,S. cellulosum,S. cellulosum,Bacteria,Myxo/Delta-H-,,Meso,,71.37,,10.61,18.32,,3.98,2.06,,0.0,0.0,0.0,0.003,1.51,
+Bact_Bidirectional_24,A. dehalogenans,A. dehalogenans,Bacteria,Myxo/Delta-H-,,Meso,,74.72,,4.48,9.11,,0.09,0.03,,0.0,0.0,0.0,-0.034,1.47,
+Bact_Bidirectional_24,P. carbinolicus,P. carbinolicus,Bacteria,Myxo/Delta-H-,,Meso,,55.12,,3.95,-4.66,,1.56,0.78,,0.0,0.0,0.0,-0.011,-1.82,
+Bact_Bidirectional_24,S. aciditrophicus,S. aciditrophicus,Bacteria,Myxo/Delta-H-,,Meso,,51.45,,6.45,-5.25,,3.74,4.95,,0.0,0.0,0.0,-0.026,0.2,
+Bact_Bidirectional_24,B. burgdorferi,B. burgdorferi,Bacteria,Spirochaete-H-,,Meso,,28.68,,7.56,4.13,,4.89,1.36,,0.0,0.0,0.0,0.098,0.12,
+Bact_Bidirectional_24,T. pallidum,T. pallidum,Bacteria,Spirochaete-H-,,Meso,,52.69,,-0.42,6.2,,-2.74,-2.14,,0.0,0.0,0.0,0.045,0.86,
+Bact_Bidirectional_24,T. denticola,T. denticola,Bacteria,Spirochaete-H-,,Meso,,37.87,,-11.36,-8.74,,-7.29,-6.93,,0.0,0.0,0.0,-0.023,-0.31,
+Bact_Bidirectional_24,B. hyodysenteriae,B. hyodysenteriae,Bacteria,Spirochaete-H-,,Meso,,27.08,,-8.08,-0.7,,-3.65,-2.9,,0.0,0.0,0.0,0.04,1.15,
+Bact_Bidirectional_24,A. aeolicus,A. aeolicus,Bacteria,Other-Bact-H-,,Hyper,,43.48,,1.88,9.76,,0.63,-2.04,,2.0,2.0,84.1,0.083,-1.75,
+Bact_Step5_6,pred_micavibrio,M. aeruginosavorus,Bacteria,Alpha-Predator (H-),NC_016026.1,Meso,,54.71,,1.45,5.14,,-2.73,-4.08,,0.0,0.0,0.0,-0.2388,0.02,
+Bact_Step5_6,cyano_nostoc7120,Nostoc PCC 7120,Bacteria,Cyanobacteria,NC_003272.1,Meso,,41.34,,9.72,19.87,,5.27,7.57,,0.0,0.0,0.0,0.1159,0.47,
+Bact_Step5_6,cyano_synech7942,Synechococcus 7942,Bacteria,Cyanobacteria,NC_007604.1,Meso,,55.48,,0.61,24.15,,-2.56,0.66,,0.0,0.0,0.0,-0.0595,-0.68,
+Bact_Step5_6,plancto_plimno,P. limnophila,Bacteria,Planctomycetota,NC_014148.1,Meso,,53.66,,-0.34,8.0,,-0.87,-0.77,,0.0,0.0,0.0,0.0175,1.35,
+Bact_Step5_6,plancto_rbaltica,R. baltica SH 1,Bacteria,Planctomycetota,NC_005027.1,Meso,,55.4,,-18.09,-4.51,,-13.64,-6.2,,0.0,0.0,0.0,-0.0261,0.8,
+Bact_Step5_6,spiro_sthermo,S. thermophila,Bacteria,Spirochaete (Therm),NC_014540.1,Therm,,62.97,,0.64,1.19,,-0.69,-0.76,,0.0,0.0,0.0,-0.0775,0.18,

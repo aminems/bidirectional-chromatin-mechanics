@@ -1,0 +1,120 @@
+=== PAPER 16 STAGE 3: 16S rRNA PGLS REPORT (n=55 Archaea with 16S rRNA) ===
+Clade breakdown: {'Eury-H+': 23, 'Cren-H-': 12, 'Asgard': 6, 'Thaum-TACK': 6, 'Thermopl-H-': 4, 'Halo-Min': 3, 'Eury-Dbl': 1}
+Mean 16S Mash-7 distance: 0.1573 (min=0.0000, max=0.2405)
+
+Tree sanity check: mean within-clade 16S dist = 0.1137 vs between-clade = 0.1711
+
+--------------------------------------------------------------------------------
+MODEL: ws_10 ~ Histone_Wrap + Hyperthermophile + GC%  [BulkWrap_excl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.485):
+    Intercept         : beta= +12.295  SE= 7.148  t= +1.72  p=9.15e-02 
+    Histone_Wrap      : beta= +18.862  SE= 3.001  t= +6.28  p=7.32e-08 ***
+    Hyperthermophile  : beta=  -3.050  SE= 3.085  t= -0.99  p=3.27e-01 
+    GC%               : beta=  -0.183  SE= 0.154  t= -1.19  p=2.40e-01 
+  PGLS-ML (lam=0.998, R2=0.153):
+    Intercept         : beta= +12.544  SE=10.364  t= +1.21  p=2.32e-01 
+    Histone_Wrap      : beta= +17.122  SE= 6.334  t= +2.70  p=9.30e-03 **
+    Hyperthermophile  : beta=  -2.135  SE= 9.409  t= -0.23  p=8.21e-01 
+    GC%               : beta=  -0.141  SE= 0.147  t= -0.96  p=3.42e-01 
+  PGLS-BM (lam=1.000, R2=0.168):
+    Intercept         : beta= +15.137  SE=10.158  t= +1.49  p=1.42e-01 
+    Histone_Wrap      : beta= +16.845  SE= 6.419  t= +2.62  p=1.14e-02 *
+    Hyperthermophile  : beta=  -2.012  SE= 9.546  t= -0.21  p=8.34e-01 
+    GC%               : beta=  -0.200  SE= 0.135  t= -1.48  p=1.45e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta= +18.862  SE= 4.006  p=2.50e-06
+
+--------------------------------------------------------------------------------
+MODEL: ws_10 ~ Histone_Wrap + Hyperthermophile + GC%  [Conservative_incl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.209):
+    Intercept         : beta= +14.794  SE= 9.562  t= +1.55  p=1.28e-01 
+    Histone_Wrap      : beta= +11.680  SE= 4.148  t= +2.82  p=6.90e-03 **
+    Hyperthermophile  : beta=  -1.989  SE= 3.989  t= -0.50  p=6.20e-01 
+    GC%               : beta=  -0.190  SE= 0.193  t= -0.98  p=3.31e-01 
+  PGLS-ML (lam=0.998, R2=0.092):
+    Intercept         : beta= +16.117  SE=11.283  t= +1.43  p=1.59e-01 
+    Histone_Wrap      : beta= +12.246  SE= 7.148  t= +1.71  p=9.28e-02 
+    Hyperthermophile  : beta=  -1.382  SE= 9.987  t= -0.14  p=8.91e-01 
+    GC%               : beta=  -0.177  SE= 0.148  t= -1.20  p=2.37e-01 
+  PGLS-BM (lam=1.000, R2=0.105):
+    Intercept         : beta= +17.656  SE=11.141  t= +1.58  p=1.19e-01 
+    Histone_Wrap      : beta= +12.074  SE= 7.194  t= +1.68  p=9.94e-02 
+    Hyperthermophile  : beta=  -1.334  SE=10.058  t= -0.13  p=8.95e-01 
+    GC%               : beta=  -0.212  SE= 0.140  t= -1.51  p=1.37e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta= +11.680  SE= 3.662  p=1.43e-03
+
+--------------------------------------------------------------------------------
+MODEL: dWS10 ~ Histone_Wrap + Hyperthermophile + GC%  [BulkWrap_excl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.452):
+    Intercept         : beta=  +6.418  SE= 4.476  t= +1.43  p=1.58e-01 
+    Histone_Wrap      : beta= +11.285  SE= 1.879  t= +6.00  p=2.02e-07 ***
+    Hyperthermophile  : beta=  -0.850  SE= 1.932  t= -0.44  p=6.62e-01 
+    GC%               : beta=  -0.114  SE= 0.097  t= -1.18  p=2.43e-01 
+  PGLS-ML (lam=0.999, R2=0.129):
+    Intercept         : beta=  +4.882  SE= 6.355  t= +0.77  p=4.46e-01 
+    Histone_Wrap      : beta= +10.619  SE= 4.015  t= +2.65  p=1.08e-02 *
+    Hyperthermophile  : beta=  -0.524  SE= 5.970  t= -0.09  p=9.30e-01 
+    GC%               : beta=  -0.030  SE= 0.085  t= -0.35  p=7.26e-01 
+  PGLS-BM (lam=1.000, R2=0.129):
+    Intercept         : beta=  +4.881  SE= 6.353  t= +0.77  p=4.46e-01 
+    Histone_Wrap      : beta= +10.619  SE= 4.015  t= +2.65  p=1.08e-02 *
+    Hyperthermophile  : beta=  -0.524  SE= 5.970  t= -0.09  p=9.30e-01 
+    GC%               : beta=  -0.030  SE= 0.085  t= -0.35  p=7.26e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta= +11.285  SE= 2.421  p=3.13e-06
+
+--------------------------------------------------------------------------------
+MODEL: dWS10 ~ Histone_Wrap + Hyperthermophile + GC%  [Conservative_incl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.185):
+    Intercept         : beta=  +7.906  SE= 5.895  t= +1.34  p=1.86e-01 
+    Histone_Wrap      : beta=  +6.994  SE= 2.557  t= +2.74  p=8.56e-03 **
+    Hyperthermophile  : beta=  -0.213  SE= 2.460  t= -0.09  p=9.31e-01 
+    GC%               : beta=  -0.118  SE= 0.119  t= -0.99  p=3.28e-01 
+  PGLS-ML (lam=0.999, R2=0.064):
+    Intercept         : beta=  +6.346  SE= 6.966  t= +0.91  p=3.67e-01 
+    Histone_Wrap      : beta=  +7.753  SE= 4.497  t= +1.72  p=9.07e-02 
+    Hyperthermophile  : beta=  -0.055  SE= 6.287  t= -0.01  p=9.93e-01 
+    GC%               : beta=  -0.037  SE= 0.088  t= -0.42  p=6.75e-01 
+  PGLS-BM (lam=1.000, R2=0.064):
+    Intercept         : beta=  +6.344  SE= 6.965  t= +0.91  p=3.67e-01 
+    Histone_Wrap      : beta=  +7.753  SE= 4.497  t= +1.72  p=9.07e-02 
+    Hyperthermophile  : beta=  -0.055  SE= 6.287  t= -0.01  p=9.93e-01 
+    GC%               : beta=  -0.037  SE= 0.088  t= -0.42  p=6.75e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta=  +6.994  SE= 2.318  p=2.55e-03
+
+--------------------------------------------------------------------------------
+MODEL: pos3_ws10 ~ Histone_Wrap + Hyperthermophile + GC%  [BulkWrap_excl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.401):
+    Intercept         : beta=  +9.365  SE= 4.549  t= +2.06  p=4.46e-02 *
+    Histone_Wrap      : beta=  +9.047  SE= 1.910  t= +4.74  p=1.77e-05 ***
+    Hyperthermophile  : beta=  -3.101  SE= 1.963  t= -1.58  p=1.20e-01 
+    GC%               : beta=  -0.155  SE= 0.098  t= -1.58  p=1.21e-01 
+  PGLS-ML (lam=0.999, R2=0.102):
+    Intercept         : beta=  +6.526  SE= 6.581  t= +0.99  p=3.26e-01 
+    Histone_Wrap      : beta=  +8.359  SE= 4.158  t= +2.01  p=4.97e-02 *
+    Hyperthermophile  : beta=  -2.851  SE= 6.183  t= -0.46  p=6.47e-01 
+    GC%               : beta=  -0.079  SE= 0.088  t= -0.90  p=3.71e-01 
+  PGLS-BM (lam=1.000, R2=0.102):
+    Intercept         : beta=  +6.534  SE= 6.580  t= +0.99  p=3.25e-01 
+    Histone_Wrap      : beta=  +8.358  SE= 4.158  t= +2.01  p=4.97e-02 *
+    Hyperthermophile  : beta=  -2.850  SE= 6.183  t= -0.46  p=6.47e-01 
+    GC%               : beta=  -0.079  SE= 0.088  t= -0.91  p=3.70e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta=  +9.047  SE= 1.848  p=9.85e-07
+
+--------------------------------------------------------------------------------
+MODEL: pos3_ws10 ~ Histone_Wrap + Hyperthermophile + GC%  [Conservative_incl_Thaum, n=55]
+  OLS (lam=0.000, R2=0.212):
+    Intercept         : beta= +10.817  SE= 5.630  t= +1.92  p=6.03e-02 
+    Histone_Wrap      : beta=  +5.383  SE= 2.442  t= +2.20  p=3.21e-02 *
+    Hyperthermophile  : beta=  -2.657  SE= 2.349  t= -1.13  p=2.63e-01 
+    GC%               : beta=  -0.160  SE= 0.114  t= -1.40  p=1.67e-01 
+  PGLS-ML (lam=0.999, R2=0.061):
+    Intercept         : beta=  +7.888  SE= 7.118  t= +1.11  p=2.73e-01 
+    Histone_Wrap      : beta=  +5.863  SE= 4.595  t= +1.28  p=2.08e-01 
+    Hyperthermophile  : beta=  -2.551  SE= 6.424  t= -0.40  p=6.93e-01 
+    GC%               : beta=  -0.085  SE= 0.090  t= -0.95  p=3.46e-01 
+  PGLS-BM (lam=1.000, R2=0.061):
+    Intercept         : beta=  +7.896  SE= 7.116  t= +1.11  p=2.72e-01 
+    Histone_Wrap      : beta=  +5.863  SE= 4.595  t= +1.28  p=2.08e-01 
+    Hyperthermophile  : beta=  -2.551  SE= 6.424  t= -0.40  p=6.93e-01 
+    GC%               : beta=  -0.085  SE= 0.090  t= -0.95  p=3.45e-01 
+  Clade-Clustered Robust OLS (Histone_Wrap): beta=  +5.383  SE= 1.958  p=5.98e-03
+

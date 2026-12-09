@@ -1,0 +1,24 @@
+{
+  "title": "Code and Supplementary Data: Bidirectional Chromatin Mechanics, a Histone Paralog Dosage Transition, and Pre-Eukaryotic Intragenomic Architecture Across 127 Genomes",
+  "description": "Reproducible analysis scripts, official Pfam HMMER3 (--cut_ga) histone-fold inventories, GTDB Release 226 ar53 PGLS matrices, dicodon-preserving shuffle controls, and 20-kb block-clustered experimental chromatin validations across 127 genomes.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Bergach, Mohamed Amine",
+      "affiliation": "Illumina, Inc., San Diego, CA 92122, USA"
+    }
+  ],
+  "keywords": [
+    "chromatin mechanics",
+    "archaeal histones",
+    "Asgard archaea",
+    "bacterial histones",
+    "Bdellovibrionota",
+    "synonymous codon selection",
+    "cross-spectral genomics",
+    "GTDB PGLS",
+    "Pfam HMMER",
+    "Plasmodium falciparum"
+  ]
+}

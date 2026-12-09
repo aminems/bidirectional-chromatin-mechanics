@@ -1,0 +1,16 @@
+Dataset_or_Control,Test_Description,Effect_Size,P_Value_or_Metric,Interpretation
+Proteomics (Hocher 2022),All matched Archaea (n=15): log10(Histone%) vs WS10,"r = +0.812, rho = +0.760",2.33e-04,Alba negative control: r = +0.118 (p = 0.67)
+Proteomics (Hocher 2022),"Strictly histone-positive Archaea (n=10, Histone>0): vs WS10 / dWS10",r = +0.806 / +0.810,4.82e-03 / 4.47e-03,Eliminates zero-abundance pseudocount leverage
+Proteomics (Hocher 2022),"Drop both extremes (N. maritimus + A. profundus, n=13): vs WS10","r = +0.856, rho = +0.740",1.86e-04,LOO min r = +0.788 (drop S. acidocaldarius)
+Proteomics (Hocher 2022),GTDB r226 ar53 PGLS (n=13) controlling for OGT + GC%: vs WS10 / dWS10,beta = +3.05 / +1.87,0.0168 / 0.0254,OGT p = 0.16 / 0.11; GC p = 0.97 / 0.73
+Bacteriovorax bac-ATAC (Marinov 2025),"ATG metagene overlay (N=3,083 synteny-locked genes)",r = +0.638 (KAS: +0.802),2.89e-05 (3.99e-09),Neutral promoter (~1.0) -> sheathed body (~0.82)
+Bacteriovorax bac-ATAC (Marinov 2025),"Deep coding (>=150 bp from gene ends, N=8,797 COLA win., 128 20-kb blocks)",20-kb clustered t = +2.60,0.010,Full GC + GC^2 + AA/TT + pos controls; curved DNA OPENS
+Bacteriovorax KAS-seq (Marinov 2025),"Deep coding (>=150 bp from gene ends, N=8,797 COLA win., 128 20-kb blocks)",20-kb clustered t = +3.02,0.003,Full GC + GC^2 + AA/TT + pos controls
+Bacteriovorax bac-ATAC (Marinov 2025),"Per-gene gene-body openness (N=3,446 non-overlap genes, 201 20-kb blocks)",20-kb clustered t = +2.55,0.0114,OLS t = +2.83 (p = 4.74e-03); 4/5 GC quintiles positive
+Yeast MNase-seq (Kaplan 2009),"Matched deep coding (>=150 bp from CDS ends, 20,215 non-overlap 256-bp win., 596 blks)",20-kb clustered t = -2.15,0.0323,Exact OPPOSITE sign to Bacteriovorax; curved DNA CLOSES
+B. bacteriovorus RNA-seq (Hocher 2023),"Per-gene WT RPKM (N=3,182 genes, GC + length ctrl)",t = +1.61 (trend),0.11,Concordant positive sign matching CAI slope t = +1.71
+T. kodakarensis RNA-seq (Sanders 2021),"Delta-HTkB hypernucleosome disruption (TS620 vs TS622, N=1,865 genes)",OLS t = +1.75 (20-kb cl. +1.61),0.080 (0.11),Concordant trend toward derepression of high-WS10 genes
+P. falciparum Convergent Q-IV,"Spliced nuclear CDS (N=5,329): real / no-polyAsn / dicodon-shuf dWS10",-24.4% / -19.5% / dDiCod -14.4%,Raw trough 0.727,"ATG Jump = -0.164 (N=3,090); CAI t = +3.54 (p = 4.11e-04)"
+M. aeruginosavorus Predator Ctrl,Alphaproteobacterial obligate predator (H-): genome WS10 / dicodon dWS10,+1.5% / -3.1%,Body WS10 = 0.995,CAI t = +0.02; Jump non-synonymous (-0.24 -> -0.21 dicod)
+R. baltica SH 1 Planctomycetota,55.4% GC genome with 100.0th-pct KKATKKAA H1-like protein (Q=+48),"WS10 = -18.1%, dDiCod = -14.0%",Raw trough 0.782,"Pos3 = -6.2%, but lacks ATG plunge (Jump = -0.026)"
+Hodarchaeales Coherent Wave,"Proximal [+30,+158) 10.04 bp vs Mid [+158,+414) 9.31 bp twin peak",28.19x @ 10.04 bp,DiCod: 10.7x -> 2.65x,"Both peaks absent in RY, survive 3-bp smooth, collapse 3x on dicodon shuf"

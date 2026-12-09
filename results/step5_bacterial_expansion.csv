@@ -1,0 +1,8 @@
+id,label,group,gc_pct,ws_10,dWS10_mono,dWS10_dicod,pos3_ws10,ws_11,jump,t_cai,n_hist_hits,top_hist
+pred_micavibrio,M. aeruginosavorus,Alpha-Predator (H-),54.71,1.45,-2.73,-3.09,-4.08,5.14,-0.2388,0.02,0,None
+cyano_nostoc7120,Nostoc PCC 7120,Cyanobacteria,41.34,9.72,5.27,5.19,7.57,19.87,0.1159,0.47,0,None
+cyano_synech6803,Synechocystis 6803,Cyanobacteria,47.71,6.93,2.77,1.82,4.19,34.45,-0.0521,4.27,0,None
+cyano_synech7942,Synechococcus 7942,Cyanobacteria,55.48,0.61,-2.56,-2.64,0.66,24.15,-0.0595,-0.68,0,None
+plancto_plimno,P. limnophila,Planctomycetota,53.66,-0.34,-0.87,-2.58,-0.77,8.0,0.0175,1.35,0,None
+plancto_rbaltica,R. baltica SH 1,Planctomycetota,55.4,-18.09,-13.64,-13.98,-6.2,-4.51,-0.0261,0.8,0,None
+spiro_sthermo,S. thermophila,Spirochaete (Therm),62.97,0.64,-0.69,-1.7,-0.76,1.19,-0.0775,0.18,3,"HLp(SW=30,CAI=55%,H-NS histone family protein)"

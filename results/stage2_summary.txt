@@ -1,0 +1,53 @@
+=== PAPER 16 STAGE 2 SUMMARY (N=97 genomes, elapsed=116.7s) ===
+
+
+--- ARCHAEA (n=59) ---
+              n  gc_mean  P_ws_med  WS10_mean  WS10_med  WS11_mean  RY_mean  dWS10_mean  pos1_mean  pos2_mean  pos3_mean  ry_ret_mean
+clade                                                                                                                                
+Asgard        8    37.28     10.14      29.01     38.08       4.98    21.60       16.77       8.43       7.59      14.62        94.88
+Cren-H-      14    46.88     11.19       2.19      2.36       5.26    27.86        0.79      -0.87       2.31      -0.24        86.16
+Eury-Dbl      1    61.16     11.07      22.46     22.46      24.80    40.56       12.01       4.31       6.86       6.90        80.40
+Eury-H+      23    43.06     10.09      20.38     17.05       6.56    23.58       11.42       5.29       6.10      10.07        94.67
+Halo-Min      3    59.73     10.84      11.58     12.05      19.29    22.37        6.27       4.53       3.23       4.82        82.87
+Thaum-TACK    6    39.31     10.86      -3.99     -4.62      -2.98    17.01       -3.48      -2.38       1.38      -1.46       101.03
+Thermopl-H-   4    39.80     10.35       6.17      5.76       5.75    16.52        3.02       0.56       3.72       5.11       100.72
+
+--- VIRUS (n=16) ---
+       n  gc_mean  P_ws_med  WS10_mean  WS10_med  WS11_mean  RY_mean  dWS10_mean  pos1_mean  pos2_mean  pos3_mean  ry_ret_mean
+clade                                                                                                                         
+GV-H+  7    46.19     11.19       1.73      0.74       9.49    39.15        1.50      -3.10      13.40       1.94        80.20
+GV-H-  9    41.03     10.95      -4.31     -5.21       0.69    19.67       -2.03      -1.02       0.76      -2.89        95.86
+
+--- BACTERIA (n=8) ---
+         n  gc_mean  P_ws_med  WS10_mean  WS10_med  WS11_mean  RY_mean  dWS10_mean  pos1_mean  pos2_mean  pos3_mean  ry_ret_mean
+clade                                                                                                                           
+Bact-H-  8    50.04     11.13       4.29       4.6      14.09    10.01         0.8       0.27       0.74       0.27         86.2
+
+--- EUKARYA (n=6) ---
+         n  gc_mean  P_ws_med  WS10_mean  WS10_med  WS11_mean  RY_mean  dWS10_mean  pos1_mean  pos2_mean  pos3_mean  ry_ret_mean
+clade                                                                                                                           
+Euk-Nuc  6    37.71     10.19       13.6      7.31       6.82    11.25         NaN        NaN        NaN        NaN          NaN
+
+--- ALVEOLATA (n=8) ---
+           n  gc_mean  P_ws_med  WS10_mean  WS10_med  WS11_mean  RY_mean  dWS10_mean  pos1_mean  pos2_mean  pos3_mean  ry_ret_mean
+clade                                                                                                                             
+Apic-Nuc   3    33.91     11.32      -1.57     -7.33       1.85    12.75         NaN        NaN        NaN        NaN          NaN
+Cil-Nuc    2    24.99     11.21       3.62      3.62      -0.43    12.78         NaN        NaN        NaN        NaN          NaN
+Dino-DVNP  3    46.83     10.61      -0.69      1.15       1.42     3.00         NaN        NaN        NaN        NaN          NaN
+
+
+=== NON-PARAMETRIC MANN-WHITNEY TESTS ===
+  Archaea WS10%: Bulk-Wrap (excl Thaum) vs No-Wrap (incl Thaum):
+    n1=32 (med=+17.5%, mean=+22.6%) vs n2=27 (med=+2.6%, mean=+2.4%) -> U=810.0, p=9.270e-09
+  Archaea WS10%: Histone+ (incl Thaum) vs Loss/No-H (excl Thaum):
+    n1=38 (med=+16.3%, mean=+18.4%) vs n2=21 (med=+4.7%, mean=+4.3%) -> U=627.0, p=3.162e-04
+  Archaea dWS10 (Synonymous!): Bulk-Wrap vs No-Wrap:
+    n1=32 (med=+9.6%, mean=+12.8%) vs n2=27 (med=+1.2%, mean=+0.8%) -> U=792.0, p=4.508e-08
+  Archaea pos3_ws10 (Wobble!): Bulk-Wrap vs No-Wrap:
+    n1=32 (med=+7.8%, mean=+11.1%) vs n2=27 (med=+0.7%, mean=+0.8%) -> U=775.0, p=1.879e-07
+  Within-Euryarchaeota Loss WS10%: Eury-H+/Dbl vs Thermopl+Halo:
+    n1=24 (med=+17.1%, mean=+20.5%) vs n2=7 (med=+7.7%, mean=+8.5%) -> U=152.0, p=5.537e-04
+  2x2 Refutation WS10%: Mesophile Asgard+Eury-H+ vs Hyperthermophile Cren-H-:
+    n1=19 (med=+20.6%, mean=+27.5%) vs n2=14 (med=+2.4%, mean=+2.2%) -> U=255.0, p=9.594e-06
+  Giant Viruses WS10%: GV-H+ vs GV-H-:
+    n1=7 (med=+0.7%, mean=+1.7%) vs n2=9 (med=-5.2%, mean=-4.3%) -> U=49.5, p=6.377e-02

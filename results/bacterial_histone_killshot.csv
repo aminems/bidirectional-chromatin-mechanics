@@ -1,0 +1,24 @@
+label,group,subgroup,header,size_mb,gc_pct,P_ws,ws_10,ws_11,ry_pct,dWS10,dWS11,pos1_ws10,pos2_ws10,pos3_ws10,pos3_ws11,n_bact_his,his_cai_pct,his_prod
+B. bacteriovorus,Bact-Hist+,Bdellovibrionota,">NC_005363.1 Bdellovibrio bacteriovorus HD100, complete sequence",3.78,50.65,11.44,-5.64,-2.68,11.92,-4.97,-4.25,-2.13,1.16,-4.61,-3.26,1,96.7,histone-like protein
+B. exovorus,Bact-Hist+,Bdellovibrionota,">NC_020813.1 Pseudobdellovibrio exovorus JSS, complete sequence",2.66,41.92,11.44,-14.06,-3.56,10.77,-11.59,-5.05,-3.97,0.54,-6.27,-6.04,1,99.3,histone H3 family protein
+H. marinus SJ,Bact-Hist+,Bdellovibrionota,">NC_016620.1 Halobacteriovorax marinus SJ, complete sequence",3.44,36.75,11.44,-18.97,-2.73,11.08,-16.0,-5.27,-5.78,0.35,-6.25,-2.85,1,99.3,histone H3 family protein
+L. interrogans,Bact-Hist+,Leptospiraceae,>NC_004342.2 Leptospira interrogans serovar Lai str. 56601 chromosome ,4.34,35.02,11.98,-8.09,-2.76,9.41,-7.3,-3.17,-4.52,0.21,-5.89,-2.9,0,,
+L. biflexa,Bact-Hist+,Leptospiraceae,>NC_010602.1 Leptospira biflexa serovar Patoc strain 'Patoc 1 (Paris)',3.6,38.89,10.61,-5.96,-3.51,12.06,-5.87,-4.37,-3.52,0.35,-2.09,-1.12,0,,
+L. borgpetersenii,Bact-Hist+,Leptospiraceae,>NC_008508.1 Leptospira borgpetersenii serovar Hardjo-bovis str. L550 ,3.61,40.23,10.89,0.25,2.52,15.81,-1.39,2.14,-3.5,-0.76,1.28,6.3,0,,
+B. burgdorferi,Sister-H-,Spirochaete-H-,">NC_001318.1 Borreliella burgdorferi B31, complete sequence",0.91,28.68,10.34,7.56,4.13,18.4,3.37,1.54,0.48,8.71,1.36,-3.41,0,,
+T. pallidum,Sister-H-,Spirochaete-H-,">NC_000919.1 Treponema pallidum subsp. pallidum str. Nichols, complete",1.14,52.69,10.84,-0.42,6.2,11.05,-2.46,-0.1,-0.1,4.21,-2.14,3.79,0,,
+T. denticola,Sister-H-,Spirochaete-H-,">NC_002967.9 Treponema denticola ATCC 35405, complete sequence",2.84,37.87,11.98,-11.36,-8.74,12.21,-7.77,-6.93,-4.37,-1.78,-6.93,-7.53,0,,
+B. hyodysenteriae,Sister-H-,Spirochaete-H-,">NC_012225.1 Brachyspira hyodysenteriae WA1, complete sequence",3.0,27.08,11.38,-8.08,-0.7,21.38,-3.67,-2.2,-2.29,-1.18,-2.9,-2.21,0,,
+M. xanthus,Sister-H-,Myxo/Delta-H-,">NC_008095.1 Myxococcus xanthus DK 1622, complete sequence",9.14,68.89,11.38,-0.71,2.35,2.83,-1.29,-0.66,1.2,1.1,-1.9,-0.71,0,,
+G. sulfurreducens,Sister-H-,Myxo/Delta-H-,">NC_002939.5 Geobacter sulfurreducens PCA, complete sequence",3.81,60.94,9.94,17.23,0.12,9.8,9.12,-3.81,4.46,6.57,8.55,-0.75,0,,
+D. vulgaris,Sister-H-,Myxo/Delta-H-,">NC_002937.3 Nitratidesulfovibrio vulgaris str. Hildenborough, complet",3.57,63.14,10.24,14.68,-2.28,9.69,6.4,-3.39,4.68,6.41,2.67,-1.1,0,,
+S. cellulosum,Sister-H-,Myxo/Delta-H-,">NC_010162.1 Sorangium cellulosum So ce56, complete sequence",13.03,71.37,11.13,10.61,18.32,6.49,3.8,6.01,3.29,2.56,2.06,4.66,0,,
+A. aeolicus,Other-Bact,Hyper-Bact-H-,">NC_000918.1 Aquifex aeolicus VF5, complete sequence",1.55,43.48,10.78,1.88,9.76,36.34,0.53,4.18,-2.81,5.45,-2.04,3.84,1,84.2,DUF1931 family protein
+E. coli K-12,Other-Bact,Panel-Bact-H-,NC_000913.3,4.642,50.79,11.191,3.47,18.09,4.01,0.2,9.23,0.07,1.26,-0.64,11.2,0,,
+S. enterica LT2,Other-Bact,Panel-Bact-H-,NC_003197.2,4.951,52.24,11.13,5.72,15.17,2.68,1.59,6.35,1.22,2.16,1.54,6.95,0,,
+Synechocystis,Other-Bact,Panel-Bact-H-,NC_000911.1,3.947,47.37,11.315,6.48,33.49,10.31,,,,,,,0,,
+S. pyogenes,Other-Bact,Panel-Bact-H-,NC_002737.2,1.852,38.51,11.13,7.36,24.27,17.56,,,,,,,0,,
+S. aureus,Other-Bact,Panel-Bact-H-,NC_007795.1,2.821,32.83,11.441,-5.19,6.17,12.98,,,,,,,0,,
+B. subtilis,Other-Bact,Panel-Bact-H-,NC_000964.3,4.216,43.52,10.667,1.95,-4.05,11.56,,,,,,,0,,
+M. tuberculosis,Other-Bact,Panel-Bact-H-,NC_000962.3,4.412,65.59,10.894,3.35,5.62,10.13,0.61,-0.4,-0.48,-1.21,-0.09,1.25,0,,
+T. thermophilus,Other-Bact,Panel-Bact-H-,NC_006461.1,1.85,69.51,10.503,11.2,13.95,10.81,,,,,,,0,,
