@@ -1,5 +1,7 @@
 # Bidirectional Chromatin Mechanics, a Histone Paralog Dosage Transition, and Pre-Eukaryotic Intragenomic Architecture Across 127 Genomes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25001128.svg)](https://doi.org/10.5281/zenodo.25001128)
+
 Reproducible analysis code, supplementary tables, and figure-generation scripts accompanying the manuscript by **Mohamed Amine Bergach** (2026).
 
 ## Overview
