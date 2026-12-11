@@ -24,15 +24,50 @@ import pandas as pd
 import pyhmmer
 from scipy.stats import spearmanr, pearsonr
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(ROOT, "results")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spectral_core import read_fasta_records, COMP, CODON_TABLE_11
 from mechanistic_histone_cai import parse_ft_cds_with_products, compute_cai_weights, gene_cai, I2B
 
 
+def resolve_data(*parts):
+    """Locate a data/metadata file inside ROOT/data, ROOT/metadata, or parent workspace data/."""
+    for base in (
+        os.path.join(ROOT, "data"),
+        os.path.join(ROOT, "metadata"),
+        os.path.join(os.path.dirname(ROOT), "data"),
+    ):
+        cand = os.path.join(base, *parts)
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(ROOT, "data", *parts)
+
+
+def resolve_manifest_path(p):
+    """Resolve paths recorded in master_manifest.json or bacterial tables across layouts."""
+    if not p:
+        return None
+    if os.path.isabs(p) and os.path.exists(p):
+        return p
+    rel = p[len("paper16/"):] if p.startswith("paper16/") else p
+    for base in (ROOT, os.path.dirname(ROOT)):
+        for sub in (rel, p):
+            cand = os.path.join(base, sub)
+            if os.path.exists(cand):
+                return cand
+    bn = os.path.basename(p)
+    for sub in ("data/fasta", "data/ft", "data/genomes"):
+        cand = os.path.join(ROOT, sub, bn)
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(ROOT, rel)
+
+
 def load_pfam_hmms():
     hmms = []
     for pf in ["PF00125", "PF00808", "PF09123", "PF01918"]:
-        path = f"paper16/data/pfam/{pf}.hmm"
+        path = resolve_data("pfam", f"{pf}.hmm")
         with pyhmmer.plan7.HMMFile(path) as hf:
             hmm = hf.read()
             hmms.append((pf, hmm))
@@ -156,49 +191,51 @@ def scan_proteome_hmmer(gid, label, domain, clade, fasta, ft, hmms, alphabet):
 def main():
     hmms = load_pfam_hmms()
     alphabet = pyhmmer.easel.Alphabet.amino()
-    man = json.load(open("paper16/data/master_manifest.json"))
+    man = json.load(open(resolve_data("master_manifest.json")))
 
     # Collect all targets: 59 Archaea + 16 Giant Viruses + 30 Expanded Bacteria
     targets = []
     for m in man:
         if m["domain"] in ("Archaea", "Virus"):
-            targets.append((m["id"], m["label"], m["domain"], m["clade"], m["fasta"], m.get("ft")))
+            targets.append((m["id"], m["label"], m["domain"], m["clade"],
+                            resolve_manifest_path(m["fasta"]), resolve_manifest_path(m.get("ft"))))
 
     # Add 24-bacterium bidirectional panel + 7 Step 5 bacteria
     bact_files = [
-        ("bdello_hd100",     "B. bacteriovorus HD100", "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone/bhist_bbacteriovorus.fasta", "paper16/data/bact_histone/bhist_bbacteriovorus.ft"),
-        ("bdello_nc01",      "B. bacteriovorus NC01",  "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone_ext/bdello_sp_nc01.fasta",   "paper16/data/bact_histone_ext/bdello_sp_nc01.ft"),
-        ("bdello_bexov",     "B. exovorus JSS",        "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone/bhist_bexovorus.fasta",      "paper16/data/bact_histone/bhist_bexovorus.ft"),
-        ("bdello_hmar",      "H. marinus SJ",          "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone_ctrl/sheath_hmarinus.fasta", "paper16/data/bact_histone_ctrl/sheath_hmarinus.ft"),
-        ("bdello_halosp",    "Halobacteriovorax sp.",  "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone_ext/bdello_halo_sp.fasta",   "paper16/data/bact_histone_ext/bdello_halo_sp.ft"),
-        ("bdello_bstolpii",  "B. stolpii DSM 12778",   "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone_ext/bdello_bstolpii.fasta",  "paper16/data/bact_histone_ext/bdello_bstolpii.ft"),
-        ("bdello_pstarrii",  "P. starrii A3.12",       "Bacteria", "Bdellovibrionota", "paper16/data/bact_histone_ext/bdello_pstarrii.fasta",  "paper16/data/bact_histone_ext/bdello_pstarrii.ft"),
-        ("lepto_interr",     "L. interrogans",         "Bacteria", "Leptospiraceae",   "paper16/data/bact_histone/bhist_linterrogans.fasta",   "paper16/data/bact_histone/bhist_linterrogans.ft"),
-        ("lepto_biflexa",    "L. biflexa",             "Bacteria", "Leptospiraceae",   "paper16/data/bact_histone/bhist_lbiflexa.fasta",       "paper16/data/bact_histone/bhist_lbiflexa.ft"),
-        ("lepto_borg",       "L. borgpetersenii",      "Bacteria", "Leptospiraceae",   "paper16/data/bact_histone/bhist_lborgpetersenii.fasta","paper16/data/bact_histone/bhist_lborgpetersenii.ft"),
-        ("elusi_emin",       "E. minutum",             "Bacteria", "Elusimicrobia",    "paper16/data/bact_histone_ext/elusi_eminutum.fasta",   "paper16/data/bact_histone_ext/elusi_eminutum.ft"),
-        ("elusi_epro",       "E. proavitum",           "Bacteria", "Elusimicrobia",    "paper16/data/bact_histone_ext/elusi_eproavitum.fasta", "paper16/data/bact_histone_ext/elusi_eproavitum.ft"),
-        ("pred_micavibrio",  "M. aeruginosavorus",     "Bacteria", "Predator-H-",      "paper16/data/bact_histone_step5/pred_micavibrio.fasta","paper16/data/bact_histone_step5/pred_micavibrio.ft"),
-        ("cyano_nostoc7120", "Nostoc PCC 7120",        "Bacteria", "Cyanobacteria",    "paper16/data/bact_histone_step5/cyano_nostoc7120.fasta","paper16/data/bact_histone_step5/cyano_nostoc7120.ft"),
-        ("cyano_synech6803", "Synechocystis 6803",     "Bacteria", "Cyanobacteria",    "paper16/data/bact_histone_step5/cyano_synech6803.fasta","paper16/data/bact_histone_step5/cyano_synech6803.ft"),
-        ("cyano_synech7942", "Synechococcus 7942",     "Bacteria", "Cyanobacteria",    "paper16/data/bact_histone_step5/cyano_synech7942.fasta","paper16/data/bact_histone_step5/cyano_synech7942.ft"),
-        ("plancto_plimno",   "P. limnophila",          "Bacteria", "Planctomycetota",  "paper16/data/bact_histone_step5/plancto_plimno.fasta", "paper16/data/bact_histone_step5/plancto_plimno.ft"),
-        ("plancto_rbaltica", "R. baltica SH 1",        "Bacteria", "Planctomycetota",  "paper16/data/bact_histone_step5/plancto_rbaltica.fasta","paper16/data/bact_histone_step5/plancto_rbaltica.ft"),
-        ("spiro_sthermo",    "S. thermophila",         "Bacteria", "Spirochaete-H-",   "paper16/data/bact_histone_step5/spiro_sthermo.fasta",  "paper16/data/bact_histone_step5/spiro_sthermo.ft"),
-        ("ctrl_mxanthus",    "M. xanthus",             "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ctrl/ctrl_mxanthus.fasta",   "paper16/data/bact_histone_ctrl/ctrl_mxanthus.ft"),
-        ("ctrl_gsulf",       "G. sulfurreducens",      "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ctrl/ctrl_gsulfurreducens.fasta","paper16/data/bact_histone_ctrl/ctrl_gsulfurreducens.ft"),
-        ("ctrl_dvulg",       "D. vulgaris",            "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ctrl/ctrl_dvulgaris.fasta",  "paper16/data/bact_histone_ctrl/ctrl_dvulgaris.ft"),
-        ("ctrl_scell",       "S. cellulosum",          "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ctrl/ctrl_scellulosum.fasta","paper16/data/bact_histone_ctrl/ctrl_scellulosum.ft"),
-        ("ctrl_anmyx",       "A. dehalogenans",        "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ext/ctrl_anmyxobacter.fasta","paper16/data/bact_histone_ext/ctrl_anmyxobacter.ft"),
-        ("ctrl_pelo",        "P. carbinolicus",        "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ext/ctrl_pelobacter.fasta",  "paper16/data/bact_histone_ext/ctrl_pelobacter.ft"),
-        ("ctrl_synth",       "S. aciditrophicus",      "Bacteria", "Myxo/Delta-H-",    "paper16/data/bact_histone_ext/ctrl_syntrophus.fasta",  "paper16/data/bact_histone_ext/ctrl_syntrophus.ft"),
-        ("ctrl_bburg",       "B. burgdorferi",         "Bacteria", "Spirochaete-H-",   "paper16/data/bact_histone_ctrl/ctrl_bburgdorferi.fasta","paper16/data/bact_histone_ctrl/ctrl_bburgdorferi.ft"),
-        ("ctrl_tpall",       "T. pallidum",            "Bacteria", "Spirochaete-H-",   "paper16/data/bact_histone_ctrl/ctrl_tpallidum.fasta",  "paper16/data/bact_histone_ctrl/ctrl_tpallidum.ft"),
-        ("ctrl_tdent",       "T. denticola",           "Bacteria", "Spirochaete-H-",   "paper16/data/bact_histone_ctrl/ctrl_tdenticola.fasta", "paper16/data/bact_histone_ctrl/ctrl_tdenticola.ft"),
-        ("ctrl_bhyo",        "B. hyodysenteriae",      "Bacteria", "Spirochaete-H-",   "paper16/data/bact_histone_ctrl/ctrl_bhyodysenteriae.fasta","paper16/data/bact_histone_ctrl/ctrl_bhyodysenteriae.ft"),
-        ("ctrl_aaeol",       "A. aeolicus",            "Bacteria", "Hyper-H-",         "paper16/data/bact_histone/bhist_aaeolicus.fasta",      "paper16/data/bact_histone/bhist_aaeolicus.ft"),
+        ("bdello_hd100",     "B. bacteriovorus HD100", "Bacteria", "Bdellovibrionota", "data/bact_histone/bhist_bbacteriovorus.fasta", "data/bact_histone/bhist_bbacteriovorus.ft"),
+        ("bdello_nc01",      "B. bacteriovorus NC01",  "Bacteria", "Bdellovibrionota", "data/bact_histone_ext/bdello_sp_nc01.fasta",   "data/bact_histone_ext/bdello_sp_nc01.ft"),
+        ("bdello_bexov",     "B. exovorus JSS",        "Bacteria", "Bdellovibrionota", "data/bact_histone/bhist_bexovorus.fasta",      "data/bact_histone/bhist_bexovorus.ft"),
+        ("bdello_hmar",      "H. marinus SJ",          "Bacteria", "Bdellovibrionota", "data/bact_histone_ctrl/sheath_hmarinus.fasta", "data/bact_histone_ctrl/sheath_hmarinus.ft"),
+        ("bdello_halosp",    "Halobacteriovorax sp.",  "Bacteria", "Bdellovibrionota", "data/bact_histone_ext/bdello_halo_sp.fasta",   "data/bact_histone_ext/bdello_halo_sp.ft"),
+        ("bdello_bstolpii",  "B. stolpii DSM 12778",   "Bacteria", "Bdellovibrionota", "data/bact_histone_ext/bdello_bstolpii.fasta",  "data/bact_histone_ext/bdello_bstolpii.ft"),
+        ("bdello_pstarrii",  "P. starrii A3.12",       "Bacteria", "Bdellovibrionota", "data/bact_histone_ext/bdello_pstarrii.fasta",  "data/bact_histone_ext/bdello_pstarrii.ft"),
+        ("lepto_interr",     "L. interrogans",         "Bacteria", "Leptospiraceae",   "data/bact_histone/bhist_linterrogans.fasta",   "data/bact_histone/bhist_linterrogans.ft"),
+        ("lepto_biflexa",    "L. biflexa",             "Bacteria", "Leptospiraceae",   "data/bact_histone/bhist_lbiflexa.fasta",       "data/bact_histone/bhist_lbiflexa.ft"),
+        ("lepto_borg",       "L. borgpetersenii",      "Bacteria", "Leptospiraceae",   "data/bact_histone/bhist_lborgpetersenii.fasta","data/bact_histone/bhist_lborgpetersenii.ft"),
+        ("elusi_emin",       "E. minutum",             "Bacteria", "Elusimicrobia",    "data/bact_histone_ext/elusi_eminutum.fasta",   "data/bact_histone_ext/elusi_eminutum.ft"),
+        ("elusi_epro",       "E. proavitum",           "Bacteria", "Elusimicrobia",    "data/bact_histone_ext/elusi_eproavitum.fasta", "data/bact_histone_ext/elusi_eproavitum.ft"),
+        ("pred_micavibrio",  "M. aeruginosavorus",     "Bacteria", "Predator-H-",      "data/bact_histone_step5/pred_micavibrio.fasta","data/bact_histone_step5/pred_micavibrio.ft"),
+        ("cyano_nostoc7120", "Nostoc PCC 7120",        "Bacteria", "Cyanobacteria",    "data/bact_histone_step5/cyano_nostoc7120.fasta","data/bact_histone_step5/cyano_nostoc7120.ft"),
+        ("cyano_synech6803", "Synechocystis 6803",     "Bacteria", "Cyanobacteria",    "data/bact_histone_step5/cyano_synech6803.fasta","data/bact_histone_step5/cyano_synech6803.ft"),
+        ("cyano_synech7942", "Synechococcus 7942",     "Bacteria", "Cyanobacteria",    "data/bact_histone_step5/cyano_synech7942.fasta","data/bact_histone_step5/cyano_synech7942.ft"),
+        ("plancto_plimno",   "P. limnophila",          "Bacteria", "Planctomycetota",  "data/bact_histone_step5/plancto_plimno.fasta", "data/bact_histone_step5/plancto_plimno.ft"),
+        ("plancto_rbaltica", "R. baltica SH 1",        "Bacteria", "Planctomycetota",  "data/bact_histone_step5/plancto_rbaltica.fasta","data/bact_histone_step5/plancto_rbaltica.ft"),
+        ("spiro_sthermo",    "S. thermophila",         "Bacteria", "Spirochaete-H-",   "data/bact_histone_step5/spiro_sthermo.fasta",  "data/bact_histone_step5/spiro_sthermo.ft"),
+        ("ctrl_mxanthus",    "M. xanthus",             "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ctrl/ctrl_mxanthus.fasta",   "data/bact_histone_ctrl/ctrl_mxanthus.ft"),
+        ("ctrl_gsulf",       "G. sulfurreducens",      "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ctrl/ctrl_gsulfurreducens.fasta","data/bact_histone_ctrl/ctrl_gsulfurreducens.ft"),
+        ("ctrl_dvulg",       "D. vulgaris",            "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ctrl/ctrl_dvulgaris.fasta",  "data/bact_histone_ctrl/ctrl_dvulgaris.ft"),
+        ("ctrl_scell",       "S. cellulosum",          "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ctrl/ctrl_scellulosum.fasta","data/bact_histone_ctrl/ctrl_scellulosum.ft"),
+        ("ctrl_anmyx",       "A. dehalogenans",        "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ext/ctrl_anmyxobacter.fasta","data/bact_histone_ext/ctrl_anmyxobacter.ft"),
+        ("ctrl_pelo",        "P. carbinolicus",        "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ext/ctrl_pelobacter.fasta",  "data/bact_histone_ext/ctrl_pelobacter.ft"),
+        ("ctrl_synth",       "S. aciditrophicus",      "Bacteria", "Myxo/Delta-H-",    "data/bact_histone_ext/ctrl_syntrophus.fasta",  "data/bact_histone_ext/ctrl_syntrophus.ft"),
+        ("ctrl_bburg",       "B. burgdorferi",         "Bacteria", "Spirochaete-H-",   "data/bact_histone_ctrl/ctrl_bburgdorferi.fasta","data/bact_histone_ctrl/ctrl_bburgdorferi.ft"),
+        ("ctrl_tpall",       "T. pallidum",            "Bacteria", "Spirochaete-H-",   "data/bact_histone_ctrl/ctrl_tpallidum.fasta",  "data/bact_histone_ctrl/ctrl_tpallidum.ft"),
+        ("ctrl_tdent",       "T. denticola",           "Bacteria", "Spirochaete-H-",   "data/bact_histone_ctrl/ctrl_tdenticola.fasta", "data/bact_histone_ctrl/ctrl_tdenticola.ft"),
+        ("ctrl_bhyo",        "B. hyodysenteriae",      "Bacteria", "Spirochaete-H-",   "data/bact_histone_ctrl/ctrl_bhyodysenteriae.fasta","data/bact_histone_ctrl/ctrl_bhyodysenteriae.ft"),
+        ("ctrl_aaeol",       "A. aeolicus",            "Bacteria", "Hyper-H-",         "data/bact_histone/bhist_aaeolicus.fasta",      "data/bact_histone/bhist_aaeolicus.ft"),
     ]
-    targets.extend(bact_files)
+    for gid, lbl, dom, cld, fa, ft in bact_files:
+        targets.append((gid, lbl, dom, cld, resolve_manifest_path(fa), resolve_manifest_path(ft)))
 
     sums, all_hits = [], []
     for t in targets:
@@ -209,13 +246,14 @@ def main():
 
     sdf = pd.DataFrame(sums)
     hdf = pd.DataFrame(all_hits)
-    sdf.to_csv("paper16/results/pfam_hmmer_summary.csv", index=False)
-    hdf.to_csv("paper16/results/pfam_hmmer_hits_tableS2.csv", index=False)
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    sdf.to_csv(os.path.join(RESULTS_DIR, "pfam_hmmer_summary.csv"), index=False)
+    hdf.to_csv(os.path.join(RESULTS_DIR, "pfam_hmmer_hits_tableS2.csv"), index=False)
     print(f"[SAVED] pfam_hmmer_summary.csv ({len(sdf)} genomes) & pfam_hmmer_hits_tableS2.csv ({len(hdf)} total Pfam histone hits)")
 
     # Cross-check Archaea against master_metrics.csv & old heuristic!
-    mm = pd.read_csv("paper16/results/master_metrics.csv")
-    old = pd.read_csv("paper16/results/mechanistic_histone_cai.csv")
+    mm = pd.read_csv(os.path.join(RESULTS_DIR, "master_metrics.csv"))
+    old = pd.read_csv(os.path.join(RESULTS_DIR, "mechanistic_histone_cai.csv"))
     arch = sdf[sdf["domain"] == "Archaea"].merge(mm[["id", "ws_10", "dWS10", "pos3_ws10"]], on="id").merge(
         old[["id", "n_histfold", "his_cai_pct"]], on="id"
     )

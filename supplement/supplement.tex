@@ -4,8 +4,8 @@
 \usepackage{amsmath,amssymb}
 \hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
 \title{\Large\textbf{Supplementary Information}\\[4pt]
-\large Bidirectional Chromatin Mechanics, a Histone Paralog Dosage Transition,\\
-and Pre-Eukaryotic Intragenomic Architecture Across 127 Genomes}
+\large A Histone Paralog Dosage Transition, Pre-Eukaryotic Intragenomic Chromatin Architecture,\\
+and Bidirectional 10-bp DNA Mechanics Across 127 Genomes}
 \author{Mohamed Amine Bergach}
 \date{}
 \begin{document}
@@ -101,21 +101,26 @@ GTDB r226 ar53 ML & 13 & \texttt{log10\_Histone\_MS} & \texttt{dWS10} & OU+nugge
 \endhead
 \bottomrule
 \endfoot
-Proteomics (Hocher 2022) & All matched Archaea (n=15): log10(Histone\%) vs WS10 & r = +0.812, rho = +0.760 & 2.33e-04 & Alba negative control: r = +0.118 (p = 0.67) \\
-Proteomics (Hocher 2022) & Strictly histone-positive Archaea (n=10, Histone>0): vs WS10 / dWS10 & r = +0.806 / +0.810 & 4.82e-03 / 4.47e-03 & Eliminates zero-abundance pseudocount leverage \\
-Proteomics (Hocher 2022) & Drop both extremes (N. maritimus + A. profundus, n=13): vs WS10 & r = +0.856, rho = +0.740 & 1.86e-04 & LOO min r = +0.788 (drop S. acidocaldarius) \\
-Proteomics (Hocher 2022) & GTDB r226 ar53 PGLS (n=13) controlling for OGT + GC\%: vs WS10 / dWS10 & beta = +3.05 / +1.87 & 0.0168 / 0.0254 & OGT p = 0.16 / 0.11; GC p = 0.97 / 0.73 \\
-Bacteriovorax bac-ATAC (Marinov 2025) & ATG metagene overlay (N=3,083 synteny-locked genes) & r = +0.638 (KAS: +0.802) & 2.89e-05 (3.99e-09) & Neutral promoter (\textasciitilde{}1.0) -> sheathed body (\textasciitilde{}0.82) \\
-Bacteriovorax bac-ATAC (Marinov 2025) & Deep coding (>=150 bp from gene ends, N=8,797 COLA win., 128 20-kb blocks) & 20-kb clustered t = +2.60 & 0.010 & Full GC + GC\textasciicircum{}2 + AA/TT + pos controls; curved DNA OPENS \\
-Bacteriovorax KAS-seq (Marinov 2025) & Deep coding (>=150 bp from gene ends, N=8,797 COLA win., 128 20-kb blocks) & 20-kb clustered t = +3.02 & 0.003 & Full GC + GC\textasciicircum{}2 + AA/TT + pos controls \\
-Bacteriovorax bac-ATAC (Marinov 2025) & Per-gene gene-body openness (N=3,446 non-overlap genes, 201 20-kb blocks) & 20-kb clustered t = +2.55 & 0.0114 & OLS t = +2.83 (p = 4.74e-03); 4/5 GC quintiles positive \\
-Yeast MNase-seq (Kaplan 2009) & Matched deep coding (>=150 bp from CDS ends, 20,215 non-overlap 256-bp win., 596 blks) & 20-kb clustered t = -2.15 & 0.0323 & Exact OPPOSITE sign to Bacteriovorax; curved DNA CLOSES \\
-B. bacteriovorus RNA-seq (Hocher 2023) & Per-gene WT RPKM (N=3,182 genes, GC + length ctrl) & t = +1.61 (trend) & 0.11 & Concordant positive sign matching CAI slope t = +1.71 \\
-T. kodakarensis RNA-seq (Sanders 2021) & Delta-HTkB hypernucleosome disruption (TS620 vs TS622, N=1,865 genes) & OLS t = +1.75 (20-kb cl. +1.61) & 0.080 (0.11) & Concordant trend toward derepression of high-WS10 genes \\
-P. falciparum Convergent Q-IV & Spliced nuclear CDS (N=5,329): real / no-polyAsn / dicodon-shuf dWS10 & -24.4\% / -19.5\% / dDiCod -14.4\% & Raw trough 0.727 & ATG Jump = -0.164 (N=3,090); CAI t = +3.54 (p = 4.11e-04) \\
-M. aeruginosavorus Predator Ctrl & Alphaproteobacterial obligate predator (H-): genome WS10 / dicodon dWS10 & +1.5\% / -3.1\% & Body WS10 = 0.995 & CAI t = +0.02; Jump non-synonymous (-0.24 -> -0.21 dicod) \\
-R. baltica SH 1 Planctomycetota & 55.4\% GC genome with 100.0th-pct KKATKKAA H1-like protein (Q=+48) & WS10 = -18.1\%, dDiCod = -14.0\% & Raw trough 0.782 & Pos3 = -6.2\%, but lacks ATG plunge (Jump = -0.026) \\
-Hodarchaeales Coherent Wave & Proximal [+30,+158) 10.04 bp vs Mid [+158,+414) 9.31 bp twin peak & 28.19x @ 10.04 bp & DiCod: 10.7x -> 2.65x & Both peaks absent in RY, survive 3-bp smooth, collapse 3x on dicodon shuf \\
+Archaea Pfam Dosage (Subgroups) & Excluding Asgard (n=51 / Pfam H+ n=34) & rho=+0.735 / +0.730 & 8.43e-10 / 9.49e-07 & Dosage transition is NOT driven by Asgard alone \\
+Archaea Pfam Dosage (Euryarchaeota) & Within Euryarchaeota only (all n=31 / H+ n=24) & rho=+0.724 / +0.583 & 4.21e-06 / 0.003 & Holds within Euryarchaeota alone (dWS10 rho=+0.644) \\
+Proteomics (Hocher 2022) & All matched Archaea (n=15): log10(Histone\%) vs WS10 / dWS10 & r=+0.812 / +0.780 (rho=+0.76) & 2.33e-04 / 6.00e-04 & Alba negative control: r=+0.118 (p=0.67); GTDB PGLS p=0.017 \\
+Proteomics (Hocher 2022, H+ only) & Histone-positive strictly (n=10): WS10 \& excl. N. maritimus (n=9) & n=10 r=+0.806 (rho=+0.49); n=9 r=+0.62 & p=0.005 (rho p=0.150); n=9 p=0.073 & Transparent caveat: within H+ alone, Spearman is n.s. and Pearson leans on low-abundance N. maritimus \\
+Bacteria Specificity Audit & Bdellovibrionota (n=7) vs sisters (n=7) vs ALL other bacteria (n=31) & Sisters AUC=1.00; All-bact AUC=0.926; within-Bdello r(GC)=+0.945 & p=2.91e-04 / 5.77e-05 / GC p=0.001 & Four non-Bdello bacteria overlap in WS10 (R. baltica, E. proavitum, T. denticola, B. hyodysenteriae), but ALL lack the ATG plunge \\
+Bacteriovorax bac-ATAC (Marinov 2025) & ATG metagene overlay (N=3,083 synteny-locked genes) & r=+0.637 (KAS: +0.802) & 2.89e-05 (3.99e-09) & Neutral promoter (\textasciitilde{}1.0) -> sheathed gene body (\textasciitilde{}0.82) \\
+Bacteriovorax bac-ATAC (Per-Gene) & Non-overlapping gene bodies (N=3,446 genes, 201 20-kb blks): WS10 vs RY10 ctrl & WS10 cl t=+2.55 (R2=0.23\%); RY10 cl t=+0.68 & WS10 p=0.011; RY10 p=0.499 & WS10-specific (RY10 null), but tiny variance explained (0.23\% partial R2) \\
+Bacteriovorax KAS-seq (Per-Gene) & Non-overlapping gene bodies (N=3,446 genes, 201 blks): WS10 vs RY10 & WS10 cl t=+0.94; RY10 cl t=-1.68 & WS10 p=0.346 (n.s.); RY10 p=0.095 & Null at per-gene resolution (reported transparently) \\
+Bacteriovorax bac-ATAC (Deep Coding) & Deep coding >=150bp (128 blks): COLA (N=8,797) vs ph0/ph128 non-overlap vs RY10 & COLA WS10 t=+2.60 (RY10 -1.47); ph0=+1.16, ph128=+2.70 & COLA p=0.010 (circ 0.010); ph0 p=0.248, ph128 p=0.008 & Grid-sensitive on single non-overlap phase (ph0 n.s., ph128/COLA sig.); RY10 control is negative/null \\
+Bacteriovorax KAS-seq (Deep Coding) & Deep coding >=150bp (128 blks): COLA vs ph0/ph128 non-overlap vs RY10 & COLA WS10 t=+3.02 (RY10 +1.56); ph0=+1.42, ph128=+3.43 & COLA p=0.003; ph0 p=0.158, ph128 p=8.23e-04 & Same grid sensitivity on ph0 vs ph128; small R2 (0.15\%) \\
+B. bacteriovorus RNA-seq (Hocher 2023) & Per-gene WT RPKM (N=3,182 genes, 190 blks): WS10 vs RY10 & WS10 cl t=+1.44 (OLS +1.61); RY10 cl t=+1.10 & cl p=0.152 (n.s.) & Weak non-significant trend in same direction \\
+Yeast MNase-seq (Kaplan 2009) & Deep coding >=150bp: W=256 InVitro vs InVivo YPD vs W=512 InVitro (WS10 vs RY10) & W256 IV: WS10=-2.15, RY10=-2.72; YPD=+0.17; W512 IV=-0.71 & W256 IV p=0.032 (RY p=0.007); YPD p=0.865; W512 p=0.481 & Non-specific / null in vivo and at 512 bp (RY10 exceeds WS10 in vitro); coarse bulk occupancy cannot isolate 1-bp rotational phasing \\
+P. falciparum Convergent Q-IV & Spliced nuclear CDS (N=5,329): real / no-polyAsn / dicodon-shuf dWS10 & -24.4\% / -19.5\% / dDiCod -14.4\% & Jump=-0.164; CAI t=+3.54 (p=4.11e-04) & Independent eukaryotic Quadrant-IV convergence \\
+M. aeruginosavorus Predator Ctrl & Alphaproteobacterial obligate predator (H-): genome WS10 / dicodon dWS10 & +1.4\% / -3.1\% (mono -2.7\%) & CAI t=+0.02; Jump=-0.24 (non-syn. promoter AT) & Rules out predatory lifestyle as cause of gene-body notch \\
+Hodarchaeales Coherent Wave & Coherent ATG-locked twin peak (9.99 bp \& 9.31 bp): real vs mono \& dicodon shuffle & Full: 9.99bp=10.70x (DiCod 2.65x); 9.31bp=10.72x (DiCod 3.61x) & Mono: 9.99bp=2.82x; 9.31bp=3.33x & Both peaks absent in RY, survive 3-bp smooth, collapse 3x on dicodon shuffle \\
+LOCO GTDB r226 PGLS (Archaea) & Leave-One-Clade-Out across 7 clade drops (full n=56; log1p Pfam + Hyper + GC\%) & dWS10 Pagel beta=+7.50..+10.03\%; Drop Asgard (n=49) +7.50\%; Drop All Eury (n=27) +10.03\% & All 7 drops: Pagel max p=0.004 (WS10), 0.002 (dWS10); OU max p=0.002 & Paralog dosage effect survives dropping ANY single archaeal clade (Asgard, Euryarchaeota, Cren, Thaum, etc.) \\
+Histone Tails \& Doublets (GTDB PGLS) & 6 tail/KR-density/doublet predictors added above log1p(n\_hist\_pfam) (all n=56 \& H+ n=38) & All n=56 dWS10 Pagel t=-0.42..+0.98 & n=56 p=0.330..0.994 (dosage p<=2.33e-04); H+ n=38 p=0.187..0.831 (dosage p<=1.08e-03) & Null beyond paralog dosage: copy-number dosage, not eukaryotic-like tails or fused doublets, drives 10-bp WS \\
+18-AA Synonymous Dissection & Per-AA-family leave-one-AA-shuffling across 8 genomes (18 degenerate AAs, 3 reps/AA) & 7/8 genomes 18/18 concordant (min 16/18); Neff=9.2..12.7/18; max AA share 15.6..29.6\% & Binomial p<=6.56e-04; r(dWS10, wobble var)=+0.74..+0.90 & Distributed genome-wide across all degenerate codon families (rules out single-AA or Leu/Arg repeat artifact) \\
+All-38 Bacteria Quadrant-IV Classifier & GC-controlled OLS (n=38) + prespecified Q-IV classifier (n=32 annotated: 7 Bdello vs 25 other) & GC-OLS beta=-12.56\% (t=-4.26); z3 AUC=0.983 (LOO 0.971); rank3=0.997 & OLS p=1.45e-04; Q-IV gate (WS10 < -5.0\% and ATG\_jump < -0.05): 7/7 vs 0/25 (Fisher p=2.97e-07) & Resolves all 4 global-WS10 overlapping bacteria \& M. aeruginosavorus cleanly with zero false positives \\
+Yeast Dyad MNase-seq (Honest Null) & Kaplan (2009) top coding peaks (IV N=15,523, YPD N=16,271): macro GC dome vs 10.2-bp rotational phasing & GC dome IV=+6.57\%, YPD=+8.48\%; coh SNR IV WS=0.35x (RY 0.26x), YPD WS=2.19x (RY 5.60x) & 147bp core IV r\_WS=+0.0238 vs r\_RY=+0.0391; YPD r\_WS=+0.0045 (p=0.57) & Honest null: 42.5\%/25.8\% adjacent bp have zero gradient in 147-bp extended tracks; chemical dyad maps needed \\
 \end{longtable}
 \newpage
 \section{Supplementary Table S1: Complete 127-Genome Manifest, Cross-Spectral, Pfam HMMER3, and Intragenomic Metrics}
@@ -226,30 +231,30 @@ T. gondii & Alveolata & Apic-Nuc & \texttt{NC\_031478.1} & Meso & 52.4 & -7.3 & 
 B. minutum (Dino) & Alveolata & Dino-DVNP & \texttt{OZ285595.1} & Meso & 43.6 & +9.1 & +14.2 & --- & --- & --- & --- & --- & --- & \texttt{} \\
 P. glacialis (Dino) & Alveolata & Dino-DVNP & \texttt{CAJNNV01002928} & Meso & 45.8 & +1.1 & -0.6 & --- & --- & --- & --- & --- & --- & \texttt{} \\
 S. microadr. (Dino) & Alveolata & Dino-DVNP & \texttt{OZ372832.1} & Meso & 51.2 & -12.3 & -9.3 & --- & --- & --- & --- & --- & --- & \texttt{} \\
-B. bacteriovorus HD100 & Bacteria & Bdellovibrionot & \texttt{} & Meso & 50.6 & -5.6 & -2.7 & -5.0 & -4.6 & 1 & 96.7 & -0.08 & +1.71 & \texttt{} \\
-B. exovorus JSS & Bacteria & Bdellovibrionot & \texttt{} & Meso & 41.9 & -14.1 & -3.6 & -11.6 & -6.3 & 0 & 0.0 & -0.14 & +1.22 & \texttt{} \\
-Bdellovibrio sp. & Bacteria & Bdellovibrionot & \texttt{} & Meso & 50.7 & -5.8 & -2.7 & -5.0 & -4.4 & --- & --- & -0.10 & +1.72 & \texttt{} \\
-H. marinus SJ & Bacteria & Bdellovibrionot & \texttt{} & Meso & 36.8 & -19.0 & -2.7 & -15.6 & -6.2 & 0 & 0.0 & -0.13 & +1.03 & \texttt{} \\
-Halobacteriovorax sp. & Bacteria & Bdellovibrionot & \texttt{} & Meso & 42.4 & -12.1 & -2.6 & -10.1 & -7.7 & 0 & 0.0 & -0.19 & -0.23 & \texttt{} \\
-B. stolpii DSM 12778 & Bacteria & Bdellovibrionot & \texttt{} & Meso & 40.9 & -19.4 & -4.5 & -14.9 & -10.1 & 0 & 0.0 & -0.13 & +3.59 & \texttt{} \\
-P. starrii A3.12 & Bacteria & Bdellovibrionot & \texttt{} & Meso & 42.7 & -15.1 & -5.2 & -12.1 & -4.5 & 0 & 0.0 & -0.08 & +2.42 & \texttt{} \\
-E. minutum Pei191 & Bacteria & Elusimicrobia & \texttt{} & Meso & 40.0 & -4.8 & -6.6 & -1.4 & -3.1 & --- & --- & -0.05 & +0.77 & \texttt{} \\
-E. proavitum Rsa215 & Bacteria & Elusimicrobia & \texttt{} & Meso & 39.3 & -12.6 & -9.5 & -9.5 & -10.2 & --- & --- & +0.03 & +1.63 & \texttt{} \\
-L. interrogans & Bacteria & Leptospiraceae & \texttt{} & Meso & 35.0 & -8.1 & -2.8 & -7.1 & -5.9 & 0 & 0.0 & +0.03 & +1.09 & \texttt{} \\
-L. biflexa & Bacteria & Leptospiraceae & \texttt{} & Meso & 38.9 & -6.0 & -3.5 & -5.5 & -2.1 & 0 & 0.0 & -0.04 & -1.66 & \texttt{} \\
-L. borgpetersenii & Bacteria & Leptospiraceae & \texttt{} & Meso & 40.2 & +0.2 & +2.5 & -1.2 & +1.3 & 0 & 0.0 & +0.09 & +1.58 & \texttt{} \\
-M. xanthus DK1622 & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 68.9 & -0.7 & +2.4 & -1.3 & -1.9 & --- & --- & -0.03 & +2.89 & \texttt{} \\
-G. sulfurreducens & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 60.9 & +17.2 & +0.1 & +8.6 & +8.6 & 0 & 0.0 & +0.01 & -1.19 & \texttt{} \\
-D. vulgaris & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 63.1 & +14.7 & -2.3 & +6.3 & +2.7 & 0 & 0.0 & +0.03 & -1.85 & \texttt{} \\
-S. cellulosum & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 71.4 & +10.6 & +18.3 & +4.0 & +2.1 & 0 & 0.0 & +0.00 & +1.51 & \texttt{} \\
-A. dehalogenans & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 74.7 & +4.5 & +9.1 & +0.1 & +0.0 & 0 & 0.0 & -0.03 & +1.47 & \texttt{} \\
-P. carbinolicus & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 55.1 & +4.0 & -4.7 & +1.6 & +0.8 & 0 & 0.0 & -0.01 & -1.82 & \texttt{} \\
-S. aciditrophicus & Bacteria & Myxo/Delta-H- & \texttt{} & Meso & 51.5 & +6.5 & -5.2 & +3.7 & +5.0 & 0 & 0.0 & -0.03 & +0.20 & \texttt{} \\
-B. burgdorferi & Bacteria & Spirochaete-H- & \texttt{} & Meso & 28.7 & +7.6 & +4.1 & +4.9 & +1.4 & 0 & 0.0 & +0.10 & +0.12 & \texttt{} \\
-T. pallidum & Bacteria & Spirochaete-H- & \texttt{} & Meso & 52.7 & -0.4 & +6.2 & -2.7 & -2.1 & 0 & 0.0 & +0.04 & +0.86 & \texttt{} \\
-T. denticola & Bacteria & Spirochaete-H- & \texttt{} & Meso & 37.9 & -11.4 & -8.7 & -7.3 & -6.9 & 0 & 0.0 & -0.02 & -0.31 & \texttt{} \\
-B. hyodysenteriae & Bacteria & Spirochaete-H- & \texttt{} & Meso & 27.1 & -8.1 & -0.7 & -3.6 & -2.9 & 0 & 0.0 & +0.04 & +1.15 & \texttt{} \\
-A. aeolicus & Bacteria & Other-Bact-H- & \texttt{} & Hyper & 43.5 & +1.9 & +9.8 & +0.6 & -2.0 & 2 & 84.1 & +0.08 & -1.75 & \texttt{} \\
+B. bacteriovorus HD100 & Bacteria & Bdellovibrionot & \texttt{NC\_005363.1} & Meso & 50.6 & -5.6 & -2.7 & -5.0 & -4.6 & 1 & 96.7 & -0.08 & +1.71 & \texttt{} \\
+B. exovorus JSS & Bacteria & Bdellovibrionot & \texttt{NC\_020813.1} & Meso & 41.9 & -14.1 & -3.6 & -11.6 & -6.3 & 0 & 0.0 & -0.14 & +1.22 & \texttt{} \\
+Bdellovibrio sp. & Bacteria & Bdellovibrionot & \texttt{NZ\_CP168970.1} & Meso & 50.7 & -5.8 & -2.7 & -5.0 & -4.4 & --- & --- & -0.10 & +1.72 & \texttt{} \\
+H. marinus SJ & Bacteria & Bdellovibrionot & \texttt{NC\_016620.1} & Meso & 36.8 & -19.0 & -2.7 & -15.6 & -6.2 & 0 & 0.0 & -0.13 & +1.03 & \texttt{} \\
+Halobacteriovorax sp. & Bacteria & Bdellovibrionot & \texttt{NZ\_CP141804.1} & Meso & 42.4 & -12.1 & -2.6 & -10.1 & -7.7 & 0 & 0.0 & -0.19 & -0.23 & \texttt{} \\
+B. stolpii DSM 12778 & Bacteria & Bdellovibrionot & \texttt{NZ\_CP025704.1} & Meso & 40.9 & -19.4 & -4.5 & -14.9 & -10.1 & 0 & 0.0 & -0.13 & +3.59 & \texttt{} \\
+P. starrii A3.12 & Bacteria & Bdellovibrionot & \texttt{NZ\_CP139487.1} & Meso & 42.7 & -15.1 & -5.2 & -12.1 & -4.5 & 0 & 0.0 & -0.08 & +2.42 & \texttt{} \\
+E. minutum Pei191 & Bacteria & Elusimicrobia & \texttt{CP001055.1} & Meso & 40.0 & -4.8 & -6.6 & -1.4 & -3.1 & --- & --- & -0.05 & +0.77 & \texttt{} \\
+E. proavitum Rsa215 & Bacteria & Elusimicrobia & \texttt{NZ\_CP009498.1} & Meso & 39.3 & -12.6 & -9.5 & -9.5 & -10.2 & --- & --- & +0.03 & +1.63 & \texttt{} \\
+L. interrogans & Bacteria & Leptospiraceae & \texttt{NC\_004342.2} & Meso & 35.0 & -8.1 & -2.8 & -7.1 & -5.9 & 0 & 0.0 & +0.03 & +1.09 & \texttt{} \\
+L. biflexa & Bacteria & Leptospiraceae & \texttt{NC\_010602.1} & Meso & 38.9 & -6.0 & -3.5 & -5.5 & -2.1 & 0 & 0.0 & -0.04 & -1.66 & \texttt{} \\
+L. borgpetersenii & Bacteria & Leptospiraceae & \texttt{NC\_008508.1} & Meso & 40.2 & +0.2 & +2.5 & -1.2 & +1.3 & 0 & 0.0 & +0.09 & +1.58 & \texttt{} \\
+M. xanthus DK1622 & Bacteria & Myxo/Delta-H- & \texttt{NC\_008095.1} & Meso & 68.9 & -0.7 & +2.4 & -1.3 & -1.9 & --- & --- & -0.03 & +2.89 & \texttt{} \\
+G. sulfurreducens & Bacteria & Myxo/Delta-H- & \texttt{NC\_002939.5} & Meso & 60.9 & +17.2 & +0.1 & +8.6 & +8.6 & 0 & 0.0 & +0.01 & -1.19 & \texttt{} \\
+D. vulgaris & Bacteria & Myxo/Delta-H- & \texttt{NC\_002937.3} & Meso & 63.1 & +14.7 & -2.3 & +6.3 & +2.7 & 0 & 0.0 & +0.03 & -1.85 & \texttt{} \\
+S. cellulosum & Bacteria & Myxo/Delta-H- & \texttt{NC\_010162.1} & Meso & 71.4 & +10.6 & +18.3 & +4.0 & +2.1 & 0 & 0.0 & +0.00 & +1.51 & \texttt{} \\
+A. dehalogenans & Bacteria & Myxo/Delta-H- & \texttt{CP001359.1} & Meso & 74.7 & +4.5 & +9.1 & +0.1 & +0.0 & 0 & 0.0 & -0.03 & +1.47 & \texttt{} \\
+P. carbinolicus & Bacteria & Myxo/Delta-H- & \texttt{CP000142.2} & Meso & 55.1 & +4.0 & -4.7 & +1.6 & +0.8 & 0 & 0.0 & -0.01 & -1.82 & \texttt{} \\
+S. aciditrophicus & Bacteria & Myxo/Delta-H- & \texttt{CP000252.1} & Meso & 51.5 & +6.5 & -5.2 & +3.7 & +5.0 & 0 & 0.0 & -0.03 & +0.20 & \texttt{} \\
+B. burgdorferi & Bacteria & Spirochaete-H- & \texttt{NC\_001318.1} & Meso & 28.7 & +7.6 & +4.1 & +4.9 & +1.4 & 0 & 0.0 & +0.10 & +0.12 & \texttt{} \\
+T. pallidum & Bacteria & Spirochaete-H- & \texttt{NC\_000919.1} & Meso & 52.7 & -0.4 & +6.2 & -2.7 & -2.1 & 0 & 0.0 & +0.04 & +0.86 & \texttt{} \\
+T. denticola & Bacteria & Spirochaete-H- & \texttt{NC\_002967.9} & Meso & 37.9 & -11.4 & -8.7 & -7.3 & -6.9 & 0 & 0.0 & -0.02 & -0.31 & \texttt{} \\
+B. hyodysenteriae & Bacteria & Spirochaete-H- & \texttt{NC\_012225.1} & Meso & 27.1 & -8.1 & -0.7 & -3.6 & -2.9 & 0 & 0.0 & +0.04 & +1.15 & \texttt{} \\
+A. aeolicus & Bacteria & Other-Bact-H- & \texttt{NC\_000918.1} & Hyper & 43.5 & +1.9 & +9.8 & +0.6 & -2.0 & 2 & 84.1 & +0.08 & -1.75 & \texttt{} \\
 M. aeruginosavorus & Bacteria & Alpha-Predator  & \texttt{NC\_016026.1} & Meso & 54.7 & +1.4 & +5.1 & -2.7 & -4.1 & 0 & 0.0 & -0.24 & +0.02 & \texttt{} \\
 Nostoc PCC 7120 & Bacteria & Cyanobacteria & \texttt{NC\_003272.1} & Meso & 41.3 & +9.7 & +19.9 & +5.3 & +7.6 & 0 & 0.0 & +0.12 & +0.47 & \texttt{} \\
 Synechococcus 7942 & Bacteria & Cyanobacteria & \texttt{NC\_007604.1} & Meso & 55.5 & +0.6 & +24.1 & -2.6 & +0.7 & 0 & 0.0 & -0.06 & -0.68 & \texttt{} \\

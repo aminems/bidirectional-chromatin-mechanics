@@ -22,12 +22,67 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from scipy.stats import mannwhitneyu, t as t_dist
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(ROOT, "results")
+FIG_DIR = (
+    os.path.join(ROOT, "paper", "figures")
+    if os.path.isdir(os.path.join(ROOT, "paper", "figures"))
+    else os.path.join(ROOT, "figures")
+)
+CACHE_PATH = os.path.join(RESULTS_DIR, "breakthrough_fig_cache.json")
+os.makedirs(FIG_DIR, exist_ok=True)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spectral_core import (
     read_fasta_records, compute_clean_welch, C_CHEM,
     parse_ft_features, synonymous_shuffle_genome
 )
+
+
+def resolve_data(*parts):
+    for base in (
+        os.path.join(ROOT, "data"),
+        os.path.join(ROOT, "metadata"),
+        os.path.join(os.path.dirname(ROOT), "data"),
+    ):
+        cand = os.path.join(base, *parts)
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(ROOT, "data", *parts)
+
+
+def resolve_manifest_path(p):
+    if not p:
+        return None
+    if os.path.isabs(p) and os.path.exists(p):
+        return p
+    rel = p[len("paper16/"):] if p.startswith("paper16/") else p
+    for base in (ROOT, os.path.dirname(ROOT)):
+        for sub in (rel, p):
+            cand = os.path.join(base, sub)
+            if os.path.exists(cand):
+                return cand
+    bn = os.path.basename(p)
+    for sub in ("data/fasta", "data/ft", "data/genomes"):
+        cand = os.path.join(ROOT, sub, bn)
+        if os.path.exists(cand):
+            return cand
+    return None
+
+
+def _load_cache():
+    if os.path.exists(CACHE_PATH):
+        with open(CACHE_PATH) as f:
+            return json.load(f)
+    return {}
+
+
+def _save_cache(data):
+    os.makedirs(RESULTS_DIR, exist_ok=True)
+    with open(CACHE_PATH, "w") as f:
+        json.dump(data, f)
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -42,10 +97,6 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "figure.dpi": 200,
 })
-
-FIG_DIR = "paper16/figures"
-os.makedirs(FIG_DIR, exist_ok=True)
-
 
 def save_fig(fig, stem):
     fig.savefig(os.path.join(FIG_DIR, f"{stem}.pdf"), bbox_inches="tight")
@@ -88,19 +139,47 @@ def smooth_curve(P, y, grid):
 
 
 def make_fig6():
-    bact_df = pd.read_csv("paper16/results/bidirectional_bact_law.csv")
-    bact_curves = json.load(open("paper16/results/bidirectional_bact_curves.json"))
-    arch_df = pd.read_csv("paper16/results/archaea_intragenomic_all59.csv")
+    bact_df = pd.read_csv(os.path.join(RESULTS_DIR, "bidirectional_bact_law.csv"))
+    bact_curves = json.load(open(os.path.join(RESULTS_DIR, "bidirectional_bact_curves.json")))
+    arch_df = pd.read_csv(os.path.join(RESULTS_DIR, "archaea_intragenomic_all59.csv"))
     arch_df = arch_df[arch_df["domain"] == "Archaea"].copy()
-    wf = json.load(open("paper16/results/flagship_waveforms.json"))
-    man = {m["id"]: m for m in json.load(open("paper16/data/master_manifest.json"))}
+    wf = json.load(open(os.path.join(RESULTS_DIR, "flagship_waveforms.json")))
 
     # Compute exact Real-SynShuf dWS(P) curves for flagship Wrapping & Neutral Archaea
-    rng = np.random.default_rng(42)
+    # (uses raw FASTA/FT when present and caches to results/breakthrough_fig_cache.json;
+    # falls back cleanly to cache in zero-download results-only mode!)
+    cache = _load_cache()
+    man_path = resolve_data("master_manifest.json")
+    man = {m["id"]: m for m in json.load(open(man_path))} if os.path.exists(man_path) else {}
+    target_gids = ("asg_hod", "asg_loki", "eury_mmarip", "cren_sacid")
+    raw_ready = all(
+        gid in man
+        and resolve_manifest_path(man[gid].get("fasta"))
+        and resolve_manifest_path(man[gid].get("ft"))
+        for gid in target_gids
+    )
     arch_curves = {}
-    for gid in ("asg_hod", "asg_loki", "eury_mmarip", "cren_sacid"):
-        P, cr, cd = get_dws_curve(man[gid]["fasta"], man[gid]["ft"], rng)
-        arch_curves[gid] = (P, cr, cd)
+    if raw_ready:
+        rng = np.random.default_rng(42)
+        cache_f6 = {}
+        for gid in target_gids:
+            P, cr, cd = get_dws_curve(
+                resolve_manifest_path(man[gid]["fasta"]),
+                resolve_manifest_path(man[gid]["ft"]),
+                rng,
+            )
+            arch_curves[gid] = (P, cr, cd)
+            cache_f6[gid] = {"P": P.tolist(), "cr": cr.tolist(), "cd": cd.tolist()}
+        cache["fig6_arch_curves"] = cache_f6
+        _save_cache(cache)
+    elif "fig6_arch_curves" in cache:
+        for gid in target_gids:
+            e = cache["fig6_arch_curves"][gid]
+            arch_curves[gid] = (np.array(e["P"]), np.array(e["cr"]), np.array(e["cd"]))
+    else:
+        raise FileNotFoundError(
+            f"Raw FASTA/FT files not found and {CACHE_PATH} lacks 'fig6_arch_curves'."
+        )
 
     fig, axes = plt.subplots(2, 2, figsize=(12.4, 9.2))
     (ax1, ax2), (ax3, ax4) = axes
@@ -179,12 +258,30 @@ def make_fig6():
         ax2.text(gi, max(vals) + 2.2 if med >= 0 else min(vals) - 3.6, f"{med:+.1f}%",
                  ha="center", fontsize=7.8, fontweight="bold", color=col)
 
-    # Significance brackets
+    # Significance brackets (computed dynamically from logged tables)
+    u_sb, p_sb = mannwhitneyu(myx_sis, bde_hbb, alternative="two-sided")
+    auc_sb = u_sb / (len(myx_sis) * len(bde_hbb))
+    sub_gc = bact_df[bact_df["group"].isin(["Myxo/Delta-H-", "Bdellovibrionota"])].dropna(subset=["dWS10", "gc_pct"])
+    X_gc = np.column_stack([
+        np.ones(len(sub_gc)),
+        (sub_gc["group"] == "Bdellovibrionota").astype(float).to_numpy(),
+        sub_gc["gc_pct"].to_numpy(),
+    ])
+    y_gc = sub_gc["dWS10"].to_numpy()
+    b_gc, *_ = np.linalg.lstsq(X_gc, y_gc, rcond=None)
+    res_gc = y_gc - X_gc @ b_gc
+    dof_gc = len(y_gc) - X_gc.shape[1]
+    se_gc = np.sqrt(np.diag((np.sum(res_gc ** 2) / dof_gc) * np.linalg.inv(X_gc.T @ X_gc)))
+    p_gc_ols = float(2.0 * t_dist.sf(abs(b_gc[1] / se_gc[1]), dof_gc))
+
+    u_ws, p_ws = mannwhitneyu(ar_wrap, bde_hbb, alternative="two-sided")
+    auc_ws = u_ws / (len(ar_wrap) * len(bde_hbb))
+
     ax2.plot([2, 2, 4, 4], [14.5, 16.5, 16.5, 14.5], color="black", lw=0.9)
-    ax2.text(3.0, 17.5, "MW $p=5.8\\times 10^{-4}$ (AUC=1.00)\nGC-OLS $p=1.3\\times 10^{-4}$",
+    ax2.text(3.0, 17.5, f"MW $p={p_sb:.1e}$ (AUC={auc_sb:.2f})\nGC-OLS $p={p_gc_ols:.1e}$",
              ha="center", fontsize=7.2, fontweight="bold", color="#b2182b")
     ax2.plot([0, 0, 4, 4], [38.0, 40.0, 40.0, 38.0], color="black", lw=0.9)
-    ax2.text(2.0, 41.0, "Wrapping vs. Sheathing: $p=9.8\\times 10^{-7}$ (AUC=1.00)",
+    ax2.text(2.0, 41.0, f"Wrapping vs. Sheathing: $p={p_ws:.1e}$ (AUC={auc_ws:.2f})",
              ha="center", fontsize=7.5, fontweight="bold")
 
     ax2.set_xticks(range(len(groups_b)))
@@ -224,10 +321,17 @@ def make_fig6():
     for row_b in b_mat:
         ax3.plot(ctrs_a, row_b, color="#d6604d", lw=0.9, alpha=0.4)
 
-    ax3.annotate("Promoter NDR → +1 jump\n(all $n\\geq 2$: +0.130, $p=3.2\\times 10^{-6}$)",
+    ar_hi_jmp = arch_df[arch_df["n_histfold"] >= 2]["ndr_jump"].dropna().to_numpy()
+    ar_lo_jmp = arch_df[arch_df["n_histfold"] <= 1]["ndr_jump"].dropna().to_numpy()
+    _, p_ar_jmp = mannwhitneyu(ar_hi_jmp, ar_lo_jmp, alternative="greater")
+    bd_jmp = bact_df[bact_df["group"] == "Bdellovibrionota"]["body_jump"].dropna().to_numpy()
+    non_bd_jmp = bact_df[bact_df["group"] != "Bdellovibrionota"]["body_jump"].dropna().to_numpy()
+    _, p_bd_jmp = mannwhitneyu(non_bd_jmp, bd_jmp, alternative="greater")
+
+    ax3.annotate(f"Promoter NDR → +1 jump\n(all $n\\geq 2$: {np.median(ar_hi_jmp):+.3f}, $p={p_ar_jmp:.1e}$)",
                  xy=(84, 1.27), xytext=(150, 1.33), fontsize=7.3, fontweight="bold", color="#1b7837",
                  arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.0))
-    ax3.annotate("Inverted promoter → body plunge\n(all 7/7 Bdello.: −0.140, $p=1.5\\times 10^{-6}$)",
+    ax3.annotate(f"Inverted promoter → body plunge\n(all 7/7 Bdello.: {np.median(bd_jmp):+.3f}, $p={p_bd_jmp:.1e}$)",
                  xy=(84, 0.87), xytext=(130, 0.77), fontsize=7.3, fontweight="bold", color="#b2182b",
                  arrowprops=dict(arrowstyle="->", color="#b2182b", lw=1.0))
 
@@ -292,8 +396,11 @@ def make_fig6():
 
 def make_fig7():
     """Fig 7: Coherent ATG-locked 9.99 bp wave in Hodarchaeales + Functional category depletion."""
-    wf = json.load(open("paper16/results/flagship_waveforms.json"))
-    man = {m["id"]: m for m in json.load(open("paper16/data/master_manifest.json"))}
+    wf = json.load(open(os.path.join(RESULTS_DIR, "flagship_waveforms.json")))
+    arch_df = pd.read_csv(os.path.join(RESULTS_DIR, "archaea_intragenomic_all59.csv"))
+    arch_df = arch_df[arch_df["domain"] == "Archaea"].copy()
+    man_path = resolve_data("master_manifest.json")
+    man = {m["id"]: m for m in json.load(open(man_path))} if os.path.exists(man_path) else {}
 
     # Compute coherent FFT spectrum for Hodarchaeales real vs 5-rep synonymous shuffle + S. cerevisiae
     hod_m = np.array(wf["asg_hod"]["mean_ws"])
@@ -311,49 +418,69 @@ def make_fig7():
     _, S_sc = coh_spec(sc_m)
     _, S_sa = coh_spec(sa_m)
 
-    # Synonymous shuffle control for Hodarchaeales coherent wave (5 reps)
-    from spectral_core import COMP
-    recs = read_fasta_records(man["asg_hod"]["fasta"])
-    seq = list(recs.values())[0]
-    cds = max(parse_ft_features(man["asg_hod"]["ft"])[0].values(), key=len)
-    rng = np.random.default_rng(2026)
-    shuf_specs = []
-    for _ in range(5):
-        sh_seq, _, _ = synonymous_shuffle_genome(seq, cds, rng)
-        ws_sum = np.zeros(256 + 550)
-        n = 0
-        for s0, e0, st in cds:
-            if (e0 - s0) < 550:
-                continue
-            if st == 1:
-                if s0 - 256 < 0 or s0 + 550 > len(sh_seq):
+    # Synonymous shuffle control for Hodarchaeales coherent wave (5 reps; cached for results-only mode)
+    cache = _load_cache()
+    hod_fa = resolve_manifest_path(man["asg_hod"].get("fasta")) if "asg_hod" in man else None
+    hod_ft = resolve_manifest_path(man["asg_hod"].get("ft")) if "asg_hod" in man else None
+    if hod_fa and hod_ft:
+        from spectral_core import COMP
+        recs = read_fasta_records(hod_fa)
+        seq = list(recs.values())[0]
+        cds = max(parse_ft_features(hod_ft)[0].values(), key=len)
+        rng = np.random.default_rng(2026)
+        shuf_specs = []
+        for _ in range(5):
+            sh_seq, _, _ = synonymous_shuffle_genome(seq, cds, rng)
+            ws_sum = np.zeros(256 + 550)
+            n = 0
+            for s0, e0, st in cds:
+                if (e0 - s0) < 550:
                     continue
-                sub = sh_seq[s0 - 256:s0 + 550]
-            else:
-                if e0 - 550 < 0 or e0 + 256 > len(sh_seq):
+                if st == 1:
+                    if s0 - 256 < 0 or s0 + 550 > len(sh_seq):
+                        continue
+                    sub = sh_seq[s0 - 256:s0 + 550]
+                else:
+                    if e0 - 550 < 0 or e0 + 256 > len(sh_seq):
+                        continue
+                    sub = COMP[sh_seq[e0 - 550:e0 + 256][::-1]]
+                if np.any(sub >= 4):
                     continue
-                sub = COMP[sh_seq[e0 - 550:e0 + 256][::-1]]
-            if np.any(sub >= 4):
-                continue
-            ws_sum += np.where((sub == 0) | (sub == 1), 1.0, -1.0)
-            n += 1
-        _, Ss = coh_spec(ws_sum / max(n, 1))
-        shuf_specs.append(Ss)
-    S_hod_shuf = np.mean(shuf_specs, axis=0)
+                ws_sum += np.where((sub == 0) | (sub == 1), 1.0, -1.0)
+                n += 1
+            _, Ss = coh_spec(ws_sum / max(n, 1))
+            shuf_specs.append(Ss)
+        S_hod_shuf = np.mean(shuf_specs, axis=0)
+        cache["fig7_hod_shuf"] = S_hod_shuf.tolist()
+        _save_cache(cache)
+    elif "fig7_hod_shuf" in cache:
+        S_hod_shuf = np.array(cache["fig7_hod_shuf"])
+    else:
+        raise FileNotFoundError(
+            f"Raw Hodarchaeales FASTA/FT not found and {CACHE_PATH} lacks 'fig7_hod_shuf'."
+        )
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.4), gridspec_kw={"width_ratios": [1.15, 1.0]})
 
-    # Panel (a): Coherent ATG-locked FFT Power Spectrum
+    # Panel (a): Coherent ATG-locked FFT Power Spectrum (dynamic peak values)
     msk = (P_h >= 7.5) & (P_h <= 14.5)
+    m10 = (P_h >= 9.8) & (P_h <= 10.4)
+    pk_hod = float(np.max(S_hod[m10]))
+    p_pk_hod = float(P_h[m10][np.argmax(S_hod[m10])])
+    pk_shuf = float(np.max(S_hod_shuf[m10]))
+    pk_sa = float(np.max(S_sa[m10]))
+    pk_sc = float(np.max(S_sc[m10]))
+    n_hod_genes = int(arch_df.loc[arch_df["id"] == "asg_hod", "n_genes"].iloc[0])
+
     ax1.axvspan(9.8, 10.4, color="#d9f0d3", alpha=0.5, zorder=0)
     ax1.axhline(1.0, color="black", lw=0.8, ls="--", alpha=0.5)
-    ax1.plot(P_h[msk], S_hod[msk], color="#1b7837", lw=2.3, label="Hodarchaeales Real (4,497 genes, 9.60× at 9.99 bp)")
-    ax1.plot(P_h[msk], S_hod_shuf[msk], color="#d95f02", lw=1.9, ls="--", label="Hodarchaeales Syn-Shuffled (5-rep mean, 3.17×)")
-    ax1.plot(P_h[msk], S_sa[msk], color="#737373", lw=1.4, ls=":", label="S. acidocaldarius Cren. H− (2.19×)")
-    ax1.plot(P_h[msk], S_sc[msk], color="#762a83", lw=1.4, ls="-.", label="S. cerevisiae (variable 5'-UTR, 0.95×)")
+    ax1.plot(P_h[msk], S_hod[msk], color="#1b7837", lw=2.3, label=f"Hodarchaeales Real ({n_hod_genes:,} genes, {pk_hod:.2f}× at {p_pk_hod:.2f} bp)")
+    ax1.plot(P_h[msk], S_hod_shuf[msk], color="#d95f02", lw=1.9, ls="--", label=f"Hodarchaeales Syn-Shuffled (5-rep mean, {pk_shuf:.2f}×)")
+    ax1.plot(P_h[msk], S_sa[msk], color="#737373", lw=1.4, ls=":", label=f"S. acidocaldarius Cren. H− ({pk_sa:.2f}×)")
+    ax1.plot(P_h[msk], S_sc[msk], color="#762a83", lw=1.4, ls="-.", label=f"S. cerevisiae (variable 5'-UTR, {pk_sc:.2f}×)")
 
-    ax1.annotate("Synonymous rotational phase-locking\nrelative to leaderless ATG (+6.43× drop)",
-                 xy=(9.99, 9.55), xytext=(10.75, 8.2), fontsize=7.6, fontweight="bold", color="#1b7837",
+    ax1.annotate(f"Synonymous rotational phase-locking\nrelative to leaderless ATG (+{pk_hod - pk_shuf:.2f}× drop)",
+                 xy=(p_pk_hod, pk_hod), xytext=(10.75, 8.2), fontsize=7.6, fontweight="bold", color="#1b7837",
                  arrowprops=dict(arrowstyle="->", color="#1b7837", lw=1.1))
     ax1.set_title("(a) Coherent ATG-Locked 9.99 bp Wave in Coding Interiors [+30, +542)")
     ax1.set_xlabel("Period (base pairs)")
@@ -376,7 +503,10 @@ def make_fig7():
     ax2.bar(x,     hod_v,  width=w, color="#41ab5d", alpha=0.88, label="Hodarchaeales (Asgard, nH=6)")
     ax2.bar(x + w, mmar_v, width=w, color="#2166ac", alpha=0.85, label="M. maripaludis (Eury., nH=3)")
 
-    ax2.annotate("Highly transcribed ribosomal genes\npurged of 10-bp wrapping\n(all 59 Archaea: $p=2.9\\times 10^{-3}$)",
+    ribo_hi = arch_df[arch_df["n_histfold"] >= 2]["ribo_diff"].dropna().to_numpy()
+    ribo_lo = arch_df[arch_df["n_histfold"] <= 1]["ribo_diff"].dropna().to_numpy()
+    _, p_ribo = mannwhitneyu(ribo_hi, ribo_lo, alternative="less")
+    ax2.annotate(f"Highly transcribed ribosomal genes\npurged of 10-bp wrapping\n(all 59 Archaea: $p={p_ribo:.1e}$)",
                  xy=(0, 0.05), xytext=(0.45, -0.23), fontsize=7.3, fontweight="bold", color="#b2182b",
                  arrowprops=dict(arrowstyle="->", color="#b2182b", lw=1.0))
 

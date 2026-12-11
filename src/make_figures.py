@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
 Stage 4: Publication-Quality Figures for Paper 16.
-Reads ONLY verified outputs from paper16/results/ (master_metrics.csv,
-spectral_curves.json, pgls_summary.json) and writes PDF + PNG figures to paper16/figures/.
+Reads ONLY verified outputs from results/ (master_metrics.csv,
+spectral_curves.json, pgls_summary.json, pfam_hmmer_summary.csv,
+hocher2022_experimental_validation.csv) and writes PDF + PNG figures.
 """
 
 import json
@@ -14,6 +15,15 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(ROOT, "results")
+FIG_DIR = (
+    os.path.join(ROOT, "paper", "figures")
+    if os.path.isdir(os.path.join(ROOT, "paper", "figures"))
+    else os.path.join(ROOT, "figures")
+)
+os.makedirs(FIG_DIR, exist_ok=True)
 
 plt.rcParams.update({
     "font.family": "sans-serif",
@@ -28,10 +38,6 @@ plt.rcParams.update({
     "axes.spines.right": False,
     "figure.dpi": 200,
 })
-
-FIG_DIR = "paper16/figures"
-os.makedirs(FIG_DIR, exist_ok=True)
-
 
 def save_fig(fig, stem):
     fig.savefig(os.path.join(FIG_DIR, f"{stem}.pdf"), bbox_inches="tight")
@@ -339,21 +345,25 @@ def make_fig4(df, curves):
 
 def make_fig5():
     """
-    Fig 5: (a) Histone paralog phase transition (n_histfold = 0, 1, 2, 3, 4-7)
-           showing WS10%, dWS10, and Histone CAI percentile across 59 Archaea;
+    Fig 5: (a) Official Pfam HMMER3 (--cut_ga) histone paralog dosage transition
+           (n_hist_pfam = 0, 1, 2, 3, >=4) across 59 Archaea;
            (b) Direct experimental validation against Hocher et al. (2022, Nature Microb.)
-           mass-spec histone % of cellular proteome (n=15 Archaea, r=+0.812, p=2.3e-4).
+           mass-spec histone % of cellular proteome (computed dynamically from logged tables).
     """
-    mech = pd.read_csv("paper16/results/mechanistic_histone_cai.csv")
-    arch = mech[mech["domain"] == "Archaea"].copy()
-    hoch = pd.read_csv("paper16/results/hocher2022_experimental_validation.csv")
+    from scipy.stats import pearsonr, spearmanr
+    mm = pd.read_csv(os.path.join(RESULTS_DIR, "master_metrics.csv"))
+    pf = pd.read_csv(os.path.join(RESULTS_DIR, "pfam_hmmer_summary.csv"))
+    arch = mm[mm["domain"] == "Archaea"].merge(
+        pf[["id", "n_hist_pfam", "his_cai_pct_pfam"]], on="id", how="inner"
+    )
+    hoch = pd.read_csv(os.path.join(RESULTS_DIR, "hocher2022_experimental_validation.csv"))
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.5))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.6))
 
-    # Panel (a): Paralog count bins vs WS10%, dWS10, and CAI% (twin axis)
-    bins_order = ["0", "1", "2", "3", "4–7"]
-    arch["hbin"] = arch["n_histfold"].apply(
-        lambda k: "0" if k == 0 else ("1" if k == 1 else ("2" if k == 2 else ("3" if k == 3 else "4–7")))
+    # Panel (a): Official Pfam HMMER3 (--cut_ga) paralog count bins vs WS10%, dWS10, and CAI%
+    bins_order = ["0", "1", "2", "3", "≥4"]
+    arch["hbin"] = arch["n_hist_pfam"].apply(
+        lambda k: "0" if k == 0 else ("1" if k == 1 else ("2" if k == 2 else ("3" if k == 3 else "≥4")))
     )
     xs = np.arange(len(bins_order))
     w = 0.34
@@ -363,11 +373,11 @@ def make_fig5():
     dw_med = [arch[arch["hbin"] == b]["dWS10"].median() for b in bins_order]
     dw_iqr_lo = [dw_med[i] - np.percentile(arch[arch["hbin"] == b]["dWS10"], 25) for i, b in enumerate(bins_order)]
     dw_iqr_hi = [np.percentile(arch[arch["hbin"] == b]["dWS10"], 75) - dw_med[i] for i, b in enumerate(bins_order)]
-    cai_med = [arch[arch["hbin"] == b]["his_cai_pct"].median() for b in bins_order]
+    cai_med = [arch[arch["hbin"] == b]["his_cai_pct_pfam"].median() for b in bins_order]
     ns = [len(arch[arch["hbin"] == b]) for b in bins_order]
 
     ax1.axvline(1.5, color="#b2182b", lw=1.2, ls="--", alpha=0.75)
-    ax1.text(1.56, 39.0, "Paralog phase\ntransition ($n\\geq 2$)", fontsize=7.8, color="#b2182b", fontweight="bold", va="top")
+    ax1.text(1.56, 40.0, "Paralog dosage\ntransition ($n\\geq 2$)", fontsize=7.8, color="#b2182b", fontweight="bold", va="top")
 
     ax1.bar(xs - w / 2, ws_med, width=w, yerr=[ws_iqr_lo, ws_iqr_hi], capsize=3,
             color="#1b7837", alpha=0.88, edgecolor="white", label="Median WS10% (IQR)")
@@ -382,12 +392,11 @@ def make_fig5():
     ax1_r.set_ylim(-5, 114)
 
     ax1.set_xticks(xs)
-    ax1.set_xticklabels([f"n={b}\n(N={n})" for b, n in zip(bins_order, ns)], fontsize=8.3)
-    ax1.set_xlabel("True Histone-Fold Paralog Count per Genome")
+    ax1.set_xticklabels([f"n{b}\n(N={n})" if b.startswith("≥") else f"n={b}\n(N={n})" for b, n in zip(bins_order, ns)], fontsize=8.3)
+    ax1.set_xlabel("Official Pfam HMMER3 (--cut_ga) Histone Paralog Count")
     ax1.set_ylabel("10-bp WS Chromatin Excess (%)")
     ax1.set_ylim(-2, 60)
-    ax1.set_title("(a) Histone Paralog Phase Transition (n=59 Archaea)")
-    # Combined legend
+    ax1.set_title("(a) Pfam Histone Paralog Dosage Transition (n=59 Archaea)")
     h1, l1 = ax1.get_legend_handles_labels()
     h2, l2 = ax1_r.get_legend_handles_labels()
     ax1.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, framealpha=0.94, fontsize=7.2)
@@ -399,7 +408,15 @@ def make_fig5():
     }
     x_ms = hoch["log_Histone_MS"].values
     y_ws = hoch["ws_10"].values
-    # OLS trendline
+    r_all, p_all = pearsonr(x_ms, y_ws)
+    rho_all, _ = spearmanr(hoch["Histone_Total"].values, y_ws)
+    pos = hoch[hoch["Histone_Total"] > 0]
+    r_pos, p_pos = pearsonr(np.log10(pos["Histone_Total"].values), pos["ws_10"].values)
+    rho_pos, pr_pos = spearmanr(pos["Histone_Total"].values, pos["ws_10"].values)
+    pos9 = pos[pos["label"] != "N. maritimus"]
+    r_p9, p_p9 = pearsonr(np.log10(pos9["Histone_Total"].values), pos9["ws_10"].values)
+    r_alba, p_alba = pearsonr(hoch["Alba"].values, y_ws)
+
     coef = np.polyfit(x_ms, y_ws, 1)
     xx = np.linspace(-4.2, 0.7, 100)
     ax2.plot(xx, np.polyval(coef, xx), color="#333333", ls="--", lw=1.4, alpha=0.75, zorder=2)
@@ -411,7 +428,6 @@ def make_fig5():
         ax2.scatter(s["log_Histone_MS"], s["ws_10"], color=col, s=65, edgecolor="white", lw=0.6,
                     label=f"{cl} ({len(s)})", zorder=4)
 
-    # Annotate landmark species (zero overlap)
     ann_specs = [
         ("thaum_nmar",  0.15, -3.5),
         ("halo_hsal",   0.18, -2.5),
@@ -430,13 +446,13 @@ def make_fig5():
                          xytext=(r0["log_Histone_MS"] + dx, r0["ws_10"] + dy),
                          fontsize=7.3, arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.5})
 
-    ax2.text(0.04, 0.94,
-             "Pearson $r = +0.812$ ($p = 2.3 \\times 10^{-4}$)\n"
-             "Synonymous dWS10: $r = +0.780$ ($p = 6.0 \\times 10^{-4}$)\n"
-             "Histone CAI vs MS: $r = +0.945$ ($p = 1.2 \\times 10^{-7}$)\n"
-             "Alba MS control: $r = +0.118$ ($p = 0.67$, n.s.)",
-             transform=ax2.transAxes, va="top", fontsize=7.6,
-             bbox={"boxstyle": "round,pad=0.35", "facecolor": "#f7f7f7", "edgecolor": "#cccccc"})
+    ax2.text(0.03, 0.96,
+             f"All $n=15$: $r={r_all:+.3f}$ ($p={p_all:.1e}$), $\\rho={rho_all:+.2f}$\n"
+             f"Histone+ $n=10$: $r={r_pos:+.3f}$ ($p={p_pos:.3f}$), $\\rho={rho_pos:+.2f}$ ($p={pr_pos:.2f}$)\n"
+             f"Excl. N. marit. ($n=9$): $r={r_p9:+.2f}$ ($p={p_p9:.2f}$)\n"
+             f"Alba MS control: $r={r_alba:+.3f}$ ($p={p_alba:.2f}$, n.s.)",
+             transform=ax2.transAxes, va="top", fontsize=7.1,
+             bbox={"boxstyle": "round,pad=0.32", "facecolor": "#f7f7f7", "edgecolor": "#cccccc"})
 
     ax2.set_xlabel("Experimental Mass-Spec Histone Abundance, $\\log_{10}(\\%\\text{ proteome} + 10^{-4})$")
     ax2.set_ylabel("Pure-Sequence 10-bp WS Excess (WS10%)")
@@ -450,10 +466,10 @@ def make_fig5():
 
 
 def main():
-    df = pd.read_csv("paper16/results/master_metrics.csv")
-    with open("paper16/results/spectral_curves.json") as f:
+    df = pd.read_csv(os.path.join(RESULTS_DIR, "master_metrics.csv"))
+    with open(os.path.join(RESULTS_DIR, "spectral_curves.json")) as f:
         curves = json.load(f)
-    with open("paper16/results/pgls_summary.json") as f:
+    with open(os.path.join(RESULTS_DIR, "pgls_summary.json")) as f:
         pgls = json.load(f)
 
     make_fig1(df, curves)

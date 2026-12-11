@@ -21,9 +21,44 @@ import sys
 import numpy as np
 import pandas as pd
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RESULTS_DIR = os.path.join(ROOT, "results")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from run_pgls import fit_pgls
 from upgrade_pgls_k2p import fit_pgls_ou
+
+
+def resolve_data(*parts):
+    """Locate a data/metadata file inside ROOT/data, ROOT/metadata, or parent workspace data/."""
+    for base in (
+        os.path.join(ROOT, "data"),
+        os.path.join(ROOT, "metadata"),
+        os.path.join(os.path.dirname(ROOT), "data"),
+    ):
+        cand = os.path.join(base, *parts)
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(ROOT, "data", *parts)
+
+
+def resolve_manifest_path(p):
+    """Resolve paths recorded in master_manifest.json across monorepo and standalone layouts."""
+    if not p:
+        return None
+    if os.path.isabs(p) and os.path.exists(p):
+        return p
+    rel = p[len("paper16/"):] if p.startswith("paper16/") else p
+    for base in (ROOT, os.path.dirname(ROOT)):
+        for sub in (rel, p):
+            cand = os.path.join(base, sub)
+            if os.path.exists(cand):
+                return cand
+    bn = os.path.basename(p)
+    for sub in ("data/fasta", "data/ft", "data/genomes"):
+        cand = os.path.join(ROOT, sub, bn)
+        if os.path.exists(cand):
+            return cand
+    return os.path.join(ROOT, rel)
 
 
 class Node:
@@ -158,7 +193,7 @@ EXPLICIT_GTDB_MAP = {
 def map_archaea_to_gtdb(arch_df, manifest, leaves):
     sp_to_leaf, gen_to_leaf = {}, {}
     tax_of = {}
-    with open("paper16/data/gtdb/ar53_taxonomy_r226.tsv") as f:
+    with open(resolve_data("gtdb", "ar53_taxonomy_r226.tsv")) as f:
         for ln in f:
             acc, tax = ln.strip().split("\t")
             if acc in leaves:
@@ -178,7 +213,7 @@ def map_archaea_to_gtdb(arch_df, manifest, leaves):
             acc = EXPLICIT_GTDB_MAP[gid]
             mapped.append((gid, acc, "explicit", tax_of.get(acc, "")))
             continue
-        fa = manifest[gid]["fasta"]
+        fa = resolve_manifest_path(manifest[gid]["fasta"])
         hdr = open(fa).readline().strip().lower()
         hit, mode = None, None
         for sp, accs in sp_to_leaf.items():
@@ -200,22 +235,22 @@ def map_archaea_to_gtdb(arch_df, manifest, leaves):
 
 def main():
     print("Parsing official GTDB r226 ar53_r226.tree...")
-    tree_txt = open("paper16/data/gtdb/ar53_r226.tree").read()
+    tree_txt = open(resolve_data("gtdb", "ar53_r226.tree")).read()
     root = parse_newick(tree_txt)
     leaves = index_leaves_and_depths(root)
     print(f"Parsed GTDB ar53_r226 tree: {len(leaves)} species-representative leaves.")
 
-    manifest = {m["id"]: m for m in json.load(open("paper16/data/master_manifest.json"))}
-    mm = pd.read_csv("paper16/results/master_metrics.csv")
-    pf = pd.read_csv("paper16/results/pfam_hmmer_summary.csv")
-    old = pd.read_csv("paper16/results/mechanistic_histone_cai.csv")
+    manifest = {m["id"]: m for m in json.load(open(resolve_data("master_manifest.json")))}
+    mm = pd.read_csv(os.path.join(RESULTS_DIR, "master_metrics.csv"))
+    pf = pd.read_csv(os.path.join(RESULTS_DIR, "pfam_hmmer_summary.csv"))
+    old = pd.read_csv(os.path.join(RESULTS_DIR, "mechanistic_histone_cai.csv"))
 
     arch = mm[mm["domain"] == "Archaea"].merge(
         pf[["id", "n_hist_pfam", "n_hist_domains_pfam", "his_cai_pct_pfam", "n_alba_pfam"]], on="id", how="left"
     ).merge(old[["id", "n_histfold"]], on="id", how="left")
 
     map_df = map_archaea_to_gtdb(arch, manifest, leaves)
-    map_df.to_csv("paper16/results/archaea_gtdb_r226_mapping.csv", index=False)
+    map_df.to_csv(os.path.join(RESULTS_DIR, "archaea_gtdb_r226_mapping.csv"), index=False)
     print(f"Mapped {len(map_df)}/{len(arch)} Archaea to GTDB r226 ar53 leaves "
           f"({(map_df['match_mode']=='species').sum()} exact species, {(map_df['match_mode']=='explicit').sum()} explicit Asgard, "
           f"{(map_df['match_mode']=='genus').sum()} genus).")
@@ -230,7 +265,7 @@ def main():
 
     # Save pruned GTDB distance matrix
     pd.DataFrame(D_gtdb, index=sub_uniq["id"], columns=sub_uniq["id"]).round(5).to_csv(
-        "paper16/results/archaea_gtdb_r226_patristic_dist.csv"
+        os.path.join(RESULTS_DIR, "archaea_gtdb_r226_patristic_dist.csv")
     )
 
     is_hyper = (sub_uniq["temp"] == "Hyper").astype(float).to_numpy()
@@ -268,7 +303,7 @@ def main():
             print(f"  {targ:<9} | OU+error (alp={r_ou['alpha']:.2f}): beta={r_ou['beta'][1]:+6.2f} t={r_ou['t'][1]:+5.2f} p={r_ou['p'][1]:.2e} | Hyper p={r_ou['p'][2]:.2f} | GC p={r_ou['p'][3]:.2f}")
 
     # Also run official GTDB ar53 PGLS on Hocher et al. (2022) proteomics (n=14 with OGT)!
-    hp = pd.read_csv("paper16/results/hocher2022_experimental_validation.csv")
+    hp = pd.read_csv(os.path.join(RESULTS_DIR, "hocher2022_experimental_validation.csv"))
     hp_m = hp.merge(map_df, on="id", how="inner")
     hp_m = hp_m[hp_m["OGT_C"].notna()].drop_duplicates(subset=["gtdb_leaf"]).reset_index(drop=True)
     Vh, Dh = compute_vcv_and_patristic([leaves[acc] for acc in hp_m["gtdb_leaf"]])
@@ -285,9 +320,10 @@ def main():
         print(f"  {targ:<6} | Pagel-ML (lam={r_lam['lambda']:.3f}): Hist beta={r_lam['beta'][1]:+5.2f} t={r_lam['t'][1]:+5.2f} p={r_lam['p'][1]:.2e} | OGT p={r_lam['p'][2]:.2f} | GC p={r_lam['p'][3]:.2f}")
         print(f"  {targ:<6} | OU+error (alp={r_ou['alpha']:.2f}): Hist beta={r_ou['beta'][1]:+5.2f} t={r_ou['t'][1]:+5.2f} p={r_ou['p'][1]:.2e} | OGT p={r_ou['p'][2]:.2f} | GC p={r_ou['p'][3]:.2f}")
 
-    with open("paper16/results/pgls_gtdb_r226.json", "w") as f:
+    out_json = os.path.join(RESULTS_DIR, "pgls_gtdb_r226.json")
+    with open(out_json, "w") as f:
         json.dump(out, f, indent=2)
-    print("\n[SAVED] paper16/results/pgls_gtdb_r226.json")
+    print(f"\n[SAVED] {out_json}")
 
 
 if __name__ == "__main__":
